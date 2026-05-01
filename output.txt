@@ -1,0 +1,30 @@
+python : Traceback (most recent call last):
+At line:1 char:1
++ python scratch/test_gradio.py > output.txt 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\thetsu aditya\Projects\CNN-Predictor-for-Malaria_Cells-LIME-CAM\scratch\test_gradio.py", line 5, in 
+<module>
+    demo.launch(server_port=7861)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\thetsu aditya\AppData\Local\Programs\Python\Python313\Lib\site-packages\gradio\blocks.py", line 2635, 
+in launch
+    ) = http_server.start_server(
+        ~~~~~~~~~~~~~~~~~~~~~~~~^
+        app=self.app,
+        ^^^^^^^^^^^^^
+    ...<4 lines>...
+        ssl_keyfile_password=ssl_keyfile_password,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\thetsu aditya\AppData\Local\Programs\Python\Python313\Lib\site-packages\gradio\http_server.py", line 
+157, in start_server
+    raise OSError(
+        f"Cannot find empty port in range: {min(server_ports)}-{max(server_ports)}. You can specify a different port 
+by setting the GRADIO_SERVER_PORT environment variable or passing the `server_port` parameter to `launch()`."
+    )
+OSError: Cannot find empty port in range: 7861-7861. You can specify a different port by setting the 
+GRADIO_SERVER_PORT environment variable or passing the `server_port` parameter to `launch()`.
