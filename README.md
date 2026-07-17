@@ -1,6 +1,6 @@
 # Malaria Cell Classification: CNN-Predictor with LIME & Grad-CAM
 
-This repository hosts a state-of-the-art diagnostic support system for malaria detection using deep learning on thin blood smear images. It features a robust CNN architecture, uncertainty estimation via MC Dropout, and deep interpretability through Explainable AI (XAI).
+This repository hosts a diagnostic support system for malaria detection using deep learning on thin blood smear images. It features a robust CNN architecture, uncertainty estimation via MC Dropout, and deep interpretability through Explainable AI (XAI).
 
 ## 1. Problem Understanding & Dataset Analysis
 **Domain:** Malaria remains a leading cause of mortality globally. Manual microscopic examination of blood smears is time-consuming and prone to human error. Automation via Deep Learning can significantly accelerate triage in resource-constrained environments.
