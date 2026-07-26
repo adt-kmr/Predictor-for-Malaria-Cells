@@ -71,6 +71,10 @@ for t in np.linspace(tau_low, tmp['uncertainty'].max(), 100):
         tau_high = t
         break
 
+# Ensure tau_high > tau_low to guarantee a non-empty YELLOW zone
+if tau_high <= tau_low:
+    tau_high = tmp[tmp['uncertainty'] > tau_low]['uncertainty'].median()
+
 th = {'tau_low': float(tau_low), 'tau_high': float(tau_high)}
 with open('../results/triage_thresholds.json', 'w') as f:
     json.dump(th, f)

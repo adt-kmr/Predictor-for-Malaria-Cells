@@ -89,10 +89,9 @@ plt.show()
     code5 = """# 6. Data Split Table
 total = sum(counts.values())
 train_ct = int(total * 0.8)
-val_ct = int(total * 0.1)
-test_ct = total - train_ct - val_ct
-print(f"Train/Val/Test Split (80/10/10)")
-print(f"Train: {train_ct} | Val: {val_ct} | Test: {test_ct}")
+val_ct = total - train_ct
+print(f"Train/Validation Split (80/20)")
+print(f"Train: {train_ct} | Validation: {val_ct}")
 """
     nb.cells.append(nbformat.v4.new_code_cell(code5))
 
