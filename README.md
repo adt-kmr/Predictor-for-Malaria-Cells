@@ -696,14 +696,6 @@ The dataset is publicly available and can be downloaded from the [NIH website](h
 
 ---
 
-# Team
-
-| Name | Role |
-|---|---|
-| Aditya Kumar | AI/ML Engineering & System Architecture |
-
----
-
 # License
 
 This repository is released under the **MIT License**.
