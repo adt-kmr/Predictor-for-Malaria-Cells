@@ -1,3 +1,6 @@
+
+
+
 <div align="center">
 
 <img src="Images/MalariaClassifierArtImage.png" width="200" alt="Malaria CNN Classifier Logo" />
@@ -30,6 +33,9 @@ A Deep Learning Diagnostic Support System for Malaria Detection with Epistemic U
 ![Open Source](https://img.shields.io/badge/Open-Source-brightgreen)
 
 </div>
+
+[malaria demo (1).webm](https://github.com/user-attachments/assets/eb0d2a65-f48c-4d8c-8cf5-a2960366d8a0)
+
 
 ---
 
