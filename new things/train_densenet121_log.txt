@@ -1,0 +1,74 @@
+[info] TF 2.17.1 | cores 16 | GPUs []
+[info] input 96x96 | batch 32 | data D:\Malaria Project\Predictor-for-Malaria-Cells\cell_images
+Found 22048 images belonging to 2 classes.
+Found 5510 images belonging to 2 classes.
+[info] class_indices: {'Parasitized': 0, 'Uninfected': 1}
+[info] train 22048 | val 5510 | steps/epoch 689
+
+=== Stage 1: head only, backbone frozen (3 epochs @ lr 1e-3) ===
+Epoch 1/3
+
+Epoch 1: val_loss improved from None to 0.23799, saving model to D:\Malaria Project\Predictor-for-Malaria-Cells\new things\models\densenet121_model.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 1: finished saving model to D:\Malaria Project\Predictor-for-Malaria-Cells\new things\models\densenet121_model.h5
+689/689 - 170s - 246ms/step - accuracy: 0.8548 - auc: 0.9258 - loss: 0.3622 - precision: 0.8517 - recall: 0.8591 - val_accuracy: 0.9051 - val_auc: 0.9682 - val_loss: 0.2380 - val_precision: 0.9177 - val_recall: 0.8900
+Epoch 2/3
+
+Epoch 2: val_loss improved from 0.23799 to 0.20889, saving model to D:\Malaria Project\Predictor-for-Malaria-Cells\new things\models\densenet121_model.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 2: finished saving model to D:\Malaria Project\Predictor-for-Malaria-Cells\new things\models\densenet121_model.h5
+689/689 - 159s - 231ms/step - accuracy: 0.8835 - auc: 0.9521 - loss: 0.2808 - precision: 0.8816 - recall: 0.8860 - val_accuracy: 0.9134 - val_auc: 0.9744 - val_loss: 0.2089 - val_precision: 0.9065 - val_recall: 0.9220
+Epoch 3/3
+
+Epoch 3: val_loss did not improve from 0.20889
+689/689 - 159s - 231ms/step - accuracy: 0.8925 - auc: 0.9569 - loss: 0.2662 - precision: 0.8909 - recall: 0.8945 - val_accuracy: 0.9087 - val_auc: 0.9742 - val_loss: 0.2180 - val_precision: 0.9354 - val_recall: 0.8780
+[info] Stage 1 done in 8.1 min
+
+=== Stage 2: FULL fine-tune (427/427 backbone layers trainable, 7,216,513 params, up to 15 epochs @ lr 1e-4) ===
+Epoch 1/15
+
+Epoch 1: val_loss improved from None to 0.14559, saving model to D:\Malaria Project\Predictor-for-Malaria-Cells\new things\models\densenet121_model.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 1: finished saving model to D:\Malaria Project\Predictor-for-Malaria-Cells\new things\models\densenet121_model.h5
+689/689 - 750s - 1s/step - accuracy: 0.9511 - auc: 0.9839 - loss: 0.1442 - precision: 0.9376 - recall: 0.9483 - val_accuracy: 0.9508 - val_auc: 0.9883 - val_loss: 0.1456 - val_precision: 0.9251 - val_recall: 0.9811 - learning_rate: 1.0000e-04
+Epoch 2/15
+
+Epoch 2: val_loss improved from 0.14559 to 0.12935, saving model to D:\Malaria Project\Predictor-for-Malaria-Cells\new things\models\densenet121_model.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 2: finished saving model to D:\Malaria Project\Predictor-for-Malaria-Cells\new things\models\densenet121_model.h5
+689/689 - 675s - 980ms/step - accuracy: 0.9698 - auc: 0.9949 - loss: 0.0831 - precision: 0.9615 - recall: 0.9789 - val_accuracy: 0.9577 - val_auc: 0.9895 - val_loss: 0.1294 - val_precision: 0.9500 - val_recall: 0.9662 - learning_rate: 1.0000e-04
+Epoch 3/15
+
+Epoch 3: val_loss did not improve from 0.12935
+689/689 - 687s - 996ms/step - accuracy: 0.9754 - auc: 0.9966 - loss: 0.0675 - precision: 0.9688 - recall: 0.9824 - val_accuracy: 0.9526 - val_auc: 0.9889 - val_loss: 0.1573 - val_precision: 0.9268 - val_recall: 0.9829 - learning_rate: 1.0000e-04
+Epoch 4/15
+
+Epoch 4: val_loss did not improve from 0.12935
+
+Epoch 4: ReduceLROnPlateau reducing learning rate to 4.999999873689376e-05.
+689/689 - 684s - 992ms/step - accuracy: 0.9805 - auc: 0.9976 - loss: 0.0544 - precision: 0.9748 - recall: 0.9864 - val_accuracy: 0.9528 - val_auc: 0.9901 - val_loss: 0.1384 - val_precision: 0.9236 - val_recall: 0.9873 - learning_rate: 1.0000e-04
+Epoch 5/15
+
+Epoch 5: val_loss did not improve from 0.12935
+689/689 - 679s - 985ms/step - accuracy: 0.9912 - auc: 0.9996 - loss: 0.0250 - precision: 0.9890 - recall: 0.9934 - val_accuracy: 0.9526 - val_auc: 0.9851 - val_loss: 0.1757 - val_precision: 0.9394 - val_recall: 0.9677 - learning_rate: 5.0000e-05
+Epoch 6/15
+
+Epoch 6: val_loss did not improve from 0.12935
+
+Epoch 6: ReduceLROnPlateau reducing learning rate to 2.499999936844688e-05.
+689/689 - 678s - 983ms/step - accuracy: 0.9942 - auc: 0.9998 - loss: 0.0153 - precision: 0.9930 - recall: 0.9955 - val_accuracy: 0.9604 - val_auc: 0.9867 - val_loss: 0.1721 - val_precision: 0.9424 - val_recall: 0.9808 - learning_rate: 5.0000e-05
+Epoch 6: early stopping
+Restoring model weights from the end of the best epoch: 2.
+[info] Stage 2 done in 69.2 min
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+[done] best stage-2 epoch: 2
+[done] best val_loss     : 0.1294
+[done] best val_acc      : 0.9577
+[done] total time        : 77.3 min
+[done] model  -> D:\Malaria Project\Predictor-for-Malaria-Cells\new things\models\densenet121_model.h5
+[done] history-> D:\Malaria Project\Predictor-for-Malaria-Cells\new things\reports\densenet121_history.json

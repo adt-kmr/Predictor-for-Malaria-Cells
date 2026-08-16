@@ -1,0 +1,3 @@
+CHAIN: CNN v2 finished -> starting DenseNet121
+CHAIN: DenseNet121 exit=0
+CHAIN: evaluation exit=0

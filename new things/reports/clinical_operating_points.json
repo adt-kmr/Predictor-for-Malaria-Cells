@@ -1,0 +1,47 @@
+{
+  "accuracy-optimal (0.55)": {
+    "threshold": 0.55,
+    "accuracy": 0.9613430127041742,
+    "sensitivity": 0.937568058076225,
+    "specificity": 0.9851179673321234,
+    "missed_infections": 172,
+    "false_alarms": 41,
+    "total_errors": 213
+  },
+  "sensitivity target 97.0%": {
+    "threshold": 0.5212677121162416,
+    "accuracy": 0.9606170598911071,
+    "sensitivity": 0.9346642468239564,
+    "specificity": 0.9865698729582577,
+    "missed_infections": 180,
+    "false_alarms": 37,
+    "total_errors": 217
+  },
+  "sensitivity target 98.0%": {
+    "threshold": 0.7830998897552491,
+    "accuracy": 0.9666061705989111,
+    "sensitivity": 0.9673321234119783,
+    "specificity": 0.9658802177858439,
+    "missed_infections": 90,
+    "false_alarms": 94,
+    "total_errors": 184
+  },
+  "sensitivity target 99.0%": {
+    "threshold": 0.9220843315124513,
+    "accuracy": 0.9511796733212341,
+    "sensitivity": 0.9836660617059891,
+    "specificity": 0.9186932849364792,
+    "missed_infections": 45,
+    "false_alarms": 224,
+    "total_errors": 269
+  },
+  "sensitivity target 99.5%": {
+    "threshold": 0.9791274666786195,
+    "accuracy": 0.915426497277677,
+    "sensitivity": 0.9938294010889293,
+    "specificity": 0.8370235934664246,
+    "missed_infections": 17,
+    "false_alarms": 449,
+    "total_errors": 466
+  }
+}

@@ -1,0 +1,66 @@
+[info] TF 2.17.1 | cores 16
+[info] alpha=0.3 (hard) | temperature=3.0
+[info] reusing cached teacher targets
+[info] teacher train accuracy: 0.9850  (mean prob 0.5042)
+Found 19844 non-validated image filenames.
+Found 2204 non-validated image filenames.
+[info] train 19844 | inner_val 2204 | steps/epoch 621
+
+=== Distilling into CNN v2 (1,351,837 params, up to 45 epochs, patience 8 on val_hard_bce) ===
+Epoch 1/45
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+621/621 - 210s - 339ms/step - hard_acc: 0.8973 - hard_bce: 0.3076 - loss: 2.5831 - val_hard_acc: 0.9460 - val_hard_bce: 0.2517 - val_loss: 2.2306 - learning_rate: 0.0010
+Epoch 2/45
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+621/621 - 201s - 323ms/step - hard_acc: 0.9502 - hard_bce: 0.1943 - loss: 2.1477 - val_hard_acc: 0.9537 - val_hard_bce: 0.2082 - val_loss: 2.1159 - learning_rate: 0.0010
+Epoch 3/45
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+621/621 - 201s - 323ms/step - hard_acc: 0.9541 - hard_bce: 0.1690 - loss: 2.0613 - val_hard_acc: 0.9515 - val_hard_bce: 0.1894 - val_loss: 2.1653 - learning_rate: 0.0010
+Epoch 4/45
+621/621 - 201s - 323ms/step - hard_acc: 0.9557 - hard_bce: 0.1533 - loss: 2.0234 - val_hard_acc: 0.9446 - val_hard_bce: 0.2862 - val_loss: 2.3529 - learning_rate: 0.0010
+Epoch 5/45
+621/621 - 207s - 333ms/step - hard_acc: 0.9567 - hard_bce: 0.1425 - loss: 1.9983 - val_hard_acc: 0.5422 - val_hard_bce: 0.9999 - val_loss: 4.6564 - learning_rate: 0.0010
+Epoch 6/45
+
+Epoch 6: ReduceLROnPlateau reducing learning rate to 0.0005000000237487257.
+621/621 - 199s - 321ms/step - hard_acc: 0.9598 - hard_bce: 0.1346 - loss: 1.9670 - val_hard_acc: 0.9492 - val_hard_bce: 0.2555 - val_loss: 2.3383 - learning_rate: 0.0010
+Epoch 7/45
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+621/621 - 200s - 323ms/step - hard_acc: 0.9621 - hard_bce: 0.1232 - loss: 1.9257 - val_hard_acc: 0.9619 - val_hard_bce: 0.1689 - val_loss: 1.9694 - learning_rate: 5.0000e-04
+Epoch 8/45
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+621/621 - 200s - 322ms/step - hard_acc: 0.9618 - hard_bce: 0.1231 - loss: 1.9144 - val_hard_acc: 0.9678 - val_hard_bce: 0.1557 - val_loss: 1.9968 - learning_rate: 5.0000e-04
+Epoch 9/45
+621/621 - 199s - 321ms/step - hard_acc: 0.9627 - hard_bce: 0.1176 - loss: 1.9050 - val_hard_acc: 0.9605 - val_hard_bce: 0.1573 - val_loss: 2.0217 - learning_rate: 5.0000e-04
+Epoch 10/45
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+621/621 - 199s - 320ms/step - hard_acc: 0.9637 - hard_bce: 0.1137 - loss: 1.8979 - val_hard_acc: 0.9646 - val_hard_bce: 0.1404 - val_loss: 1.9075 - learning_rate: 5.0000e-04
+Epoch 11/45
+621/621 - 198s - 319ms/step - hard_acc: 0.9640 - hard_bce: 0.1195 - loss: 1.8971 - val_hard_acc: 0.9623 - val_hard_bce: 0.1832 - val_loss: 2.0749 - learning_rate: 5.0000e-04
+Epoch 12/45
+621/621 - 198s - 319ms/step - hard_acc: 0.9644 - hard_bce: 0.1098 - loss: 1.8789 - val_hard_acc: 0.9660 - val_hard_bce: 0.1469 - val_loss: 1.9588 - learning_rate: 5.0000e-04
+Epoch 13/45
+
+Epoch 13: ReduceLROnPlateau reducing learning rate to 0.0002500000118743628.
+621/621 - 199s - 321ms/step - hard_acc: 0.9640 - hard_bce: 0.1101 - loss: 1.8792 - val_hard_acc: 0.9642 - val_hard_bce: 0.1722 - val_loss: 2.1061 - learning_rate: 5.0000e-04
+Epoch 14/45
+621/621 - 202s - 325ms/step - hard_acc: 0.9656 - hard_bce: 0.1046 - loss: 1.8601 - val_hard_acc: 0.9660 - val_hard_bce: 0.1599 - val_loss: 1.9800 - learning_rate: 2.5000e-04
+Epoch 15/45
+621/621 - 202s - 325ms/step - hard_acc: 0.9667 - hard_bce: 0.1046 - loss: 1.8571 - val_hard_acc: 0.9632 - val_hard_bce: 0.1603 - val_loss: 1.9971 - learning_rate: 2.5000e-04
+Epoch 16/45
+
+Epoch 16: ReduceLROnPlateau reducing learning rate to 0.0001250000059371814.
+621/621 - 200s - 322ms/step - hard_acc: 0.9660 - hard_bce: 0.1015 - loss: 1.8465 - val_hard_acc: 0.9655 - val_hard_bce: 0.1470 - val_loss: 1.9493 - learning_rate: 2.5000e-04
+Epoch 17/45
+621/621 - 215s - 347ms/step - hard_acc: 0.9685 - hard_bce: 0.0950 - loss: 1.8374 - val_hard_acc: 0.9669 - val_hard_bce: 0.1439 - val_loss: 1.9643 - learning_rate: 1.2500e-04
+Epoch 18/45
+621/621 - 214s - 345ms/step - hard_acc: 0.9671 - hard_bce: 0.0980 - loss: 1.8391 - val_hard_acc: 0.9660 - val_hard_bce: 0.1527 - val_loss: 1.9697 - learning_rate: 1.2500e-04
+Epoch 18: early stopping
+Restoring model weights from the end of the best epoch: 10.
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+[done] best epoch        : 10
+[done] best val_hard_bce : 0.1404
+[done] best val_hard_acc : 0.9646
+[done] elapsed           : 60.8 min
+[done] model -> D:\Malaria Project\Predictor-for-Malaria-Cells\new things\models\best_cnn_v2_distilled.h5
