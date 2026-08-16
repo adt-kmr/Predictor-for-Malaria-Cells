@@ -1,0 +1,26 @@
+Found 2204 non-validated image filenames belonging to 2 classes.
+Found 2204 non-validated image filenames belonging to 2 classes.
+Found 2204 non-validated image filenames belonging to 2 classes.
+Found 2204 non-validated image filenames belonging to 2 classes.
+Found 5510 non-validated image filenames belonging to 2 classes.
+Found 5510 non-validated image filenames belonging to 2 classes.
+Found 5510 non-validated image filenames belonging to 2 classes.
+Found 5510 non-validated image filenames belonging to 2 classes.
+
+====================================================================================================
+DISTILLED CNN v2 — held-out test (5,510), 4-view TTA
+====================================================================================================
+Operating point           thr      Acc      AUC    Sens    Spec  Missed  FalseAl  Errors
+----------------------------------------------------------------------------------------------------
+accuracy-optimal        0.640   94.66%   0.9897  90.78%  98.55%     254       40     294
+sensitivity 97%         0.948   95.43%   0.9897  93.76%  97.10%     172       80     252
+sensitivity 98%         0.983   94.95%   0.9897  95.06%  94.85%     136      142     278
+sensitivity 99%         0.998   92.14%   0.9897  97.17%  87.11%      78      355     433
+
+Model                    <0.1 or >0.9    0.2-0.8   (test probability spread)
+------------------------------------------------------------
+cnn_v2_aug                      91.5%       5.5%
+densenet_aug                    91.8%       5.1%
+cnn_v2_distilled                95.6%       2.3%
+
+[done] -> D:\Malaria Project\Predictor-for-Malaria-Cells\new things\reports\distilled_test_results.json

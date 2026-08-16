@@ -1,0 +1,3 @@
+CHAIN: cnn_v2 aug exit=0
+CHAIN: densenet aug exit=0
+CHAIN: build_best exit=0

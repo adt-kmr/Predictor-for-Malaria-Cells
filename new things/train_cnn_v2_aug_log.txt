@@ -1,0 +1,55 @@
+[info] TF 2.17.1 | cores 16 | GPUs []
+[info] model=cnn_v2 | input 64px | prep=rescale | batch 32
+Found 19844 non-validated image filenames belonging to 2 classes.
+Found 2204 non-validated image filenames belonging to 2 classes.
+[info] train 19844 (augmented) | inner_val 2204 | steps/epoch 621
+[info] augmentation: {'rotation_range': 40, 'width_shift_range': 0.1, 'height_shift_range': 0.1, 'zoom_range': 0.15, 'horizontal_flip': True, 'vertical_flip': True, 'fill_mode': 'constant', 'cval': 0}
+
+=== Training CNN v2 + augmentation (up to 45 epochs, patience 8) ===
+Epoch 1/45
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+621/621 - 259s - 417ms/step - accuracy: 0.9198 - auc: 0.9638 - loss: 0.2298 - precision: 0.9033 - recall: 0.9402 - val_accuracy: 0.9601 - val_auc: 0.9843 - val_loss: 0.1458 - val_precision: 0.9609 - val_recall: 0.9592 - learning_rate: 0.0010
+Epoch 2/45
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+621/621 - 229s - 368ms/step - accuracy: 0.9490 - auc: 0.9748 - loss: 0.1718 - precision: 0.9381 - recall: 0.9614 - val_accuracy: 0.9605 - val_auc: 0.9872 - val_loss: 0.1292 - val_precision: 0.9584 - val_recall: 0.9628 - learning_rate: 0.0010
+Epoch 3/45
+621/621 - 212s - 341ms/step - accuracy: 0.9527 - auc: 0.9791 - loss: 0.1577 - precision: 0.9429 - recall: 0.9637 - val_accuracy: 0.9583 - val_auc: 0.9870 - val_loss: 0.1400 - val_precision: 0.9650 - val_recall: 0.9510 - learning_rate: 0.0010
+Epoch 4/45
+621/621 - 210s - 338ms/step - accuracy: 0.9541 - auc: 0.9811 - loss: 0.1517 - precision: 0.9442 - recall: 0.9652 - val_accuracy: 0.9610 - val_auc: 0.9854 - val_loss: 0.1367 - val_precision: 0.9448 - val_recall: 0.9791 - learning_rate: 0.0010
+Epoch 5/45
+
+Epoch 5: ReduceLROnPlateau reducing learning rate to 0.0005000000237487257.
+621/621 - 204s - 329ms/step - accuracy: 0.9544 - auc: 0.9819 - loss: 0.1459 - precision: 0.9440 - recall: 0.9662 - val_accuracy: 0.9451 - val_auc: 0.9805 - val_loss: 0.1984 - val_precision: 0.9118 - val_recall: 0.9855 - learning_rate: 0.0010
+Epoch 6/45
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+621/621 - 204s - 329ms/step - accuracy: 0.9576 - auc: 0.9865 - loss: 0.1324 - precision: 0.9478 - recall: 0.9686 - val_accuracy: 0.9660 - val_auc: 0.9909 - val_loss: 0.1108 - val_precision: 0.9564 - val_recall: 0.9764 - learning_rate: 5.0000e-04
+Epoch 7/45
+621/621 - 206s - 332ms/step - accuracy: 0.9577 - auc: 0.9870 - loss: 0.1302 - precision: 0.9474 - recall: 0.9692 - val_accuracy: 0.9651 - val_auc: 0.9883 - val_loss: 0.1296 - val_precision: 0.9515 - val_recall: 0.9800 - learning_rate: 5.0000e-04
+Epoch 8/45
+621/621 - 206s - 332ms/step - accuracy: 0.9582 - auc: 0.9874 - loss: 0.1287 - precision: 0.9464 - recall: 0.9715 - val_accuracy: 0.9632 - val_auc: 0.9903 - val_loss: 0.1232 - val_precision: 0.9474 - val_recall: 0.9809 - learning_rate: 5.0000e-04
+Epoch 9/45
+
+Epoch 9: ReduceLROnPlateau reducing learning rate to 0.0002500000118743628.
+621/621 - 210s - 338ms/step - accuracy: 0.9585 - auc: 0.9874 - loss: 0.1273 - precision: 0.9480 - recall: 0.9702 - val_accuracy: 0.9496 - val_auc: 0.9869 - val_loss: 0.1736 - val_precision: 0.9217 - val_recall: 0.9828 - learning_rate: 5.0000e-04
+Epoch 10/45
+621/621 - 208s - 336ms/step - accuracy: 0.9625 - auc: 0.9903 - loss: 0.1130 - precision: 0.9525 - recall: 0.9736 - val_accuracy: 0.9655 - val_auc: 0.9882 - val_loss: 0.1279 - val_precision: 0.9516 - val_recall: 0.9809 - learning_rate: 2.5000e-04
+Epoch 11/45
+621/621 - 214s - 345ms/step - accuracy: 0.9611 - auc: 0.9891 - loss: 0.1179 - precision: 0.9501 - recall: 0.9734 - val_accuracy: 0.9655 - val_auc: 0.9895 - val_loss: 0.1248 - val_precision: 0.9524 - val_recall: 0.9800 - learning_rate: 2.5000e-04
+Epoch 12/45
+
+Epoch 12: ReduceLROnPlateau reducing learning rate to 0.0001250000059371814.
+621/621 - 212s - 341ms/step - accuracy: 0.9617 - auc: 0.9907 - loss: 0.1117 - precision: 0.9519 - recall: 0.9726 - val_accuracy: 0.9669 - val_auc: 0.9907 - val_loss: 0.1156 - val_precision: 0.9541 - val_recall: 0.9809 - learning_rate: 2.5000e-04
+Epoch 13/45
+621/621 - 212s - 342ms/step - accuracy: 0.9625 - auc: 0.9908 - loss: 0.1110 - precision: 0.9542 - recall: 0.9717 - val_accuracy: 0.9655 - val_auc: 0.9900 - val_loss: 0.1247 - val_precision: 0.9476 - val_recall: 0.9855 - learning_rate: 1.2500e-04
+Epoch 14/45
+621/621 - 211s - 339ms/step - accuracy: 0.9632 - auc: 0.9909 - loss: 0.1108 - precision: 0.9541 - recall: 0.9731 - val_accuracy: 0.9682 - val_auc: 0.9909 - val_loss: 0.1161 - val_precision: 0.9550 - val_recall: 0.9828 - learning_rate: 1.2500e-04
+Epoch 14: early stopping
+Restoring model weights from the end of the best epoch: 6.
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+[done] best epoch    : 6
+[done] best val_loss : 0.1108
+[done] best val_acc  : 0.9660
+[done] elapsed       : 50.0 min
+[done] model  -> D:\Malaria Project\Predictor-for-Malaria-Cells\new things\models\best_cnn_v2_aug.h5
+[done] history-> D:\Malaria Project\Predictor-for-Malaria-Cells\new things\reports\cnn_v2_aug_history.json

@@ -1,0 +1,31 @@
+[info] scoring cnn_v2_aug
+Found 2204 non-validated image filenames belonging to 2 classes.
+Found 2204 non-validated image filenames belonging to 2 classes.
+Found 2204 non-validated image filenames belonging to 2 classes.
+Found 2204 non-validated image filenames belonging to 2 classes.
+Found 5510 non-validated image filenames belonging to 2 classes.
+Found 5510 non-validated image filenames belonging to 2 classes.
+Found 5510 non-validated image filenames belonging to 2 classes.
+Found 5510 non-validated image filenames belonging to 2 classes.
+WARNING:tensorflow:From C:\Users\ragha\AppData\Local\Programs\Python\Python311\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+[info] scoring densenet_aug
+Found 2204 non-validated image filenames belonging to 2 classes.
+Found 2204 non-validated image filenames belonging to 2 classes.
+Found 2204 non-validated image filenames belonging to 2 classes.
+Found 2204 non-validated image filenames belonging to 2 classes.
+Found 5510 non-validated image filenames belonging to 2 classes.
+Found 5510 non-validated image filenames belonging to 2 classes.
+Found 5510 non-validated image filenames belonging to 2 classes.
+Found 5510 non-validated image filenames belonging to 2 classes.
+
+Operating point                 thr  Accuracy    Sens    Spec  Missed  FalseAl  Errors
+--------------------------------------------------------------------------------------------
+accuracy-optimal (0.55)       0.550    96.13%  93.76%  98.51%     172       41     213
+sensitivity target 97.0%      0.521    96.06%  93.47%  98.66%     180       37     217
+sensitivity target 98.0%      0.783    96.66%  96.73%  96.59%      90       94     184
+sensitivity target 99.0%      0.922    95.12%  98.37%  91.87%      45      224     269
+sensitivity target 99.5%      0.979    91.54%  99.38%  83.70%      17      449     466
+
+ensemble test ROC-AUC: 0.9948
+[done] -> D:\Malaria Project\Predictor-for-Malaria-Cells\new things\reports\clinical_operating_points.json

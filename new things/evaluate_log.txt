@@ -1,0 +1,32 @@
+
+[info] Custom CNN v1 (baseline, 64px)
+       D:\Malaria Project\Predictor-for-Malaria-Cells\Models\best_model.h5 @ 64px / rescale
+Found 5510 images belonging to 2 classes.
+       accuracy=0.9483  AUC=0.9804  F1=0.9483  ECE=0.0166
+WARNING:tensorflow:From C:\Users\ragha\AppData\Local\Programs\Python\Python311\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+
+[info] Custom CNN v1 retrained (64px)
+       D:\Malaria Project\Predictor-for-Malaria-Cells\Models\best_model_retrained.h5 @ 64px / rescale
+Found 5510 images belonging to 2 classes.
+       accuracy=0.9485  AUC=0.9865  F1=0.9484  ECE=0.0195
+
+[info] Custom CNN v2 (residual+SE, from scratch, 64px)
+       D:\Malaria Project\Predictor-for-Malaria-Cells\new things\models\custom_cnn_v2_model.h5 @ 64px / rescale
+Found 5510 images belonging to 2 classes.
+       accuracy=0.9564  AUC=0.9874  F1=0.9564  ECE=0.0122
+
+[info] DenseNet121 (full fine-tune, 96px)
+       D:\Malaria Project\Predictor-for-Malaria-Cells\new things\models\densenet121_model.h5 @ 96px / densenet
+Found 5510 images belonging to 2 classes.
+       accuracy=0.9577  AUC=0.9912  F1=0.9577  ECE=0.0114
+
+| Model | Input | Accuracy | ROC-AUC | F1 (macro) | ECE |
+|---|---|---|---|---|---|
+| Custom CNN v1 (baseline, 64px) | 64px | 94.83% | 0.9804 | 0.9483 | 0.0166 |
+| Custom CNN v1 retrained (64px) | 64px | 94.85% | 0.9865 | 0.9484 | 0.0195 |
+| Custom CNN v2 (residual+SE, from scratch, 64px) | 64px | 95.64% | 0.9874 | 0.9564 | 0.0122 |
+| DenseNet121 (full fine-tune, 96px) | 96px | 95.77% | 0.9912 | 0.9577 | 0.0114 |
+
+[done] full results -> D:\Malaria Project\Predictor-for-Malaria-Cells\new things\reports\new_models_comparison.json
+[done] summary      -> D:\Malaria Project\Predictor-for-Malaria-Cells\new things\reports\new_models_comparison.md

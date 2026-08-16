@@ -21,3 +21,16 @@ Thumbs.db
 # Virtual environment
 venv/
 env/
+
+# Claude Code
+.claude/
+
+# Dataset
+dataset/
+
+# Trained model weights - too large for GitHub (100 MB hard limit).
+# Distributed separately via GitHub Releases.
+# Note: Models/best_model.h5, Models/malaria_cnn_tuned.h5 and
+# Models/resnet50_model.h5 were committed before this rule and remain tracked.
+*.h5
+*.keras
