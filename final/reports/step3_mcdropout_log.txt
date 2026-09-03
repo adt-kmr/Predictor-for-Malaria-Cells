@@ -1,0 +1,45 @@
+
+==============================================================================
+Step 3 -- MC Dropout uncertainty and clinical triage (T=50)
+==============================================================================
+[info] models with live Dropout: cnn_v1, cnn_v2, densenet121
+[info] the ensemble is excluded: MC Dropout is a per-network property, and averaging two networks' means would conflate epistemic uncertainty with inter-model disagreement
+
+==============================================================================
+cnn_v1 -- 50 passes over inner_val (2204) and test (5510)
+==============================================================================
+[cache] reusing 50 MC passes from probs/cnn_v1_mc.npz
+
+  tau_low  = 0.00514741   tau_high = 0.02278034   (inner_val 90% / 97% quantiles)
+  GREEN   4851 (88.04%)  acc 0.9769  mean s2 0.000488
+  YELLOW   467 ( 8.48%)  acc 0.7559  mean s2 0.011565
+  RED      192 ( 3.48%)  acc 0.7344  mean s2 0.041060
+  flagged 11.96% of cases captures 59.6% of all 277 errors -> 5.0x enrichment
+  MC-averaged accuracy 0.9497 | error-detection AUC 0.8930 | ECE 0.0104
+
+==============================================================================
+cnn_v2 -- 50 passes over inner_val (2204) and test (5510)
+==============================================================================
+[cache] reusing 50 MC passes from probs/cnn_v2_mc.npz
+
+  tau_low  = 0.00243270   tau_high = 0.00690401   (inner_val 90% / 97% quantiles)
+  GREEN   4877 (88.51%)  acc 0.9787  mean s2 0.000256
+  YELLOW   363 ( 6.59%)  acc 0.8264  mean s2 0.004239
+  RED      270 ( 4.90%)  acc 0.6630  mean s2 0.012029
+  flagged 11.49% of cases captures 59.7% of all 258 errors -> 5.2x enrichment
+  MC-averaged accuracy 0.9532 | error-detection AUC 0.8845 | ECE 0.0067
+
+==============================================================================
+densenet121 -- 50 passes over inner_val (2204) and test (5510)
+==============================================================================
+[cache] reusing 50 MC passes from probs/densenet121_mc.npz
+
+  tau_low  = 0.00036321   tau_high = 0.00343986   (inner_val 90% / 97% quantiles)
+  GREEN   4859 (88.19%)  acc 0.9881  mean s2 0.000014
+  YELLOW   404 ( 7.33%)  acc 0.8045  mean s2 0.001474
+  RED      247 ( 4.48%)  acc 0.5789  mean s2 0.006216
+  flagged 11.81% of cases captures 75.9% of all 241 errors -> 6.4x enrichment
+  MC-averaged accuracy 0.9563 | error-detection AUC 0.9392 | ECE 0.0216
+[write] reports/mc_dropout.json
+
+[done] step 3

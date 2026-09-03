@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{Classification results on the untouched held-out test set (5,510 images, 2,755 per class). `@op' is each model's operating point, whose threshold was fitted on the inner-validation split only. Confidence intervals are percentile bootstrap over 2,000 resamples.}
+\label{tab:classification}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+\textbf{Model} & \textbf{Acc @0.5} & \textbf{Acc @op} & \textbf{95% CI} & \textbf{ROC-AUC} & \textbf{Sens.} & \textbf{Spec.} & \textbf{F1} & \textbf{ECE} \\
+\midrule
+CNN v1 & 94.85\% & 94.85\% & [94.23, 95.44] & 0.9865 & 91.94\% & 97.75\% & 0.9484 & 0.0160 \\
+CNN v2 & 95.25\% & 95.32\% & [94.74, 95.88] & 0.9871 & 94.63\% & 96.01\% & 0.9532 & 0.0166 \\
+DenseNet121 & 95.75\% & 95.83\% & [95.28, 96.37] & 0.9955 & 92.96\% & 98.69\% & 0.9582 & 0.0170 \\
+Ensemble & 95.97\% & 96.13\% & [95.57, 96.62] & 0.9948 & 93.76\% & 98.51\% & 0.9613 & 0.0098 \\
+\bottomrule
+\end{tabular}
+\end{table}

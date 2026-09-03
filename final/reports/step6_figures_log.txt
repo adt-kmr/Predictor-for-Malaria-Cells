@@ -1,0 +1,72 @@
+
+==============================================================================
+Step 6 -- figures and tables
+==============================================================================
+[info] inputs: evaluation=True mc_dropout=True xai=True tinyml=True
+[fig]   figures/fig01_dataset_split.png + .pdf
+[fig]   figures/fig02_sample_images.png + .pdf
+[fig]   figures/fig03_training_curves.png + .pdf
+[fig]   figures/fig04_roc_pr_curves.png + .pdf
+[fig]   figures/fig05_confusion_matrices.png + .pdf
+[fig]   figures/fig06_accuracy_with_ci.png + .pdf
+[fig]   figures/fig07_error_breakdown.png + .pdf
+[fig]   figures/fig08_threshold_sweep.png + .pdf
+[fig]   figures/fig09_calibration.png + .pdf
+[fig]   figures/fig11_significance_and_overlap.png + .pdf
+[fig]   figures/fig10_cost_vs_accuracy.png + .pdf
+[fig]   figures/fig12_uncertainty_vs_confidence.png + .pdf
+[fig]   figures/fig13_triage_zones.png + .pdf
+[fig]   figures/fig14_uncertainty_distribution.png + .pdf
+[fig]   figures/fig17_risk_coverage.png + .pdf
+[fig]   figures/fig15_xai_agreement.png + .pdf
+[fig]   figures/fig16_tinyml.png + .pdf
+[table] tables/table1_architectures.md
+[table] tables/table1_architectures.tex
+[table] tables/table2_classification.md
+[table] tables/table2_classification.tex
+[table] tables/table3_errors.md
+[table] tables/table3_errors.tex
+[table] tables/table4_operating_points.md
+[table] tables/table4_operating_points.tex
+[table] tables/table5_triage.md
+[table] tables/table5_triage.tex
+[table] tables/table9_gradcam_diffuseness.md
+[table] tables/table9_gradcam_diffuseness.tex
+[table] tables/table6_xai_agreement.md
+[table] tables/table6_xai_agreement.tex
+[table] tables/table7_tinyml.md
+[table] tables/table7_tinyml.tex
+[table] tables/table8_significance.md
+[table] tables/table8_significance.tex
+
+[done] 21 figures, 9 tables
+       figures/fig01_dataset_split.png
+       figures/fig02_sample_images.png
+       figures/fig03_training_curves.png
+       figures/fig04_roc_pr_curves.png
+       figures/fig05_confusion_matrices.png
+       figures/fig06_accuracy_with_ci.png
+       figures/fig07_error_breakdown.png
+       figures/fig08_threshold_sweep.png
+       figures/fig09_calibration.png
+       figures/fig10_cost_vs_accuracy.png
+       figures/fig11_significance_and_overlap.png
+       figures/fig12_uncertainty_vs_confidence.png
+       figures/fig13_triage_zones.png
+       figures/fig14_uncertainty_distribution.png
+       figures/fig15_xai_agreement.png
+       figures/fig16_tinyml.png
+       figures/fig17_risk_coverage.png
+       figures/xai_gradcam_all_models.png
+       figures/xai_methods_cnn_v1.png
+       figures/xai_methods_cnn_v2.png
+       figures/xai_methods_densenet121.png
+       tables/table1_architectures.md (+ .tex)
+       tables/table2_classification.md (+ .tex)
+       tables/table3_errors.md (+ .tex)
+       tables/table4_operating_points.md (+ .tex)
+       tables/table5_triage.md (+ .tex)
+       tables/table6_xai_agreement.md (+ .tex)
+       tables/table7_tinyml.md (+ .tex)
+       tables/table8_significance.md (+ .tex)
+       tables/table9_gradcam_diffuseness.md (+ .tex)

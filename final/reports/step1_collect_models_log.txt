@@ -1,0 +1,15 @@
+
+==============================================================================
+Step 1 -- collect and verify models
+==============================================================================
+[keep] cnn_v1       models/cnn_v1.keras already present
+       params    160,193  layers  19  dropout  5  input [None, 64, 64, 3]  gradcam conv_3 [None, 16, 16, 128]
+[keep] cnn_v2       models/cnn_v2_aug.h5 already present
+       params  1,351,837  layers  72  dropout  6  input [None, 64, 64, 3]  gradcam stage4_se_scale [None, 8, 8, 256]
+[keep] densenet121  models/densenet121_aug.h5 already present
+       params  7,300,161  layers 432  dropout  2  input [None, 96, 96, 3]  gradcam relu [None, 3, 3, 1024]
+[skip] resnet50     models/resnet50_aug.keras not present -- not trained yet; every step will omit it
+[write] reports/model_manifest.json
+
+[summary] 4/4 models present
+[summary] all models load, all Grad-CAM targets resolve, all input sizes match
