@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{Error breakdown on the held-out test set. A missed infection is a parasitized cell classified as uninfected -- the clinically expensive error. Accuracy prices the two error types equally; screening does not.}
+\label{tab:errors}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Model} & \textbf{Missed @0.5} & \textbf{False @0.5} & \textbf{Total @0.5} & \textbf{Missed @op} & \textbf{False @op} & \textbf{Total @op} & \textbf{Threshold} \\
+\midrule
+CNN v1 & 200 & 84 & 284 & 222 & 62 & 284 & 0.400 \\
+CNN v2 & 165 & 97 & 262 & 148 & 110 & 258 & 0.580 \\
+DenseNet121 & 199 & 35 & 234 & 194 & 36 & 230 & 0.520 \\
+Ensemble & 185 & 37 & 222 & 172 & 41 & 213 & 0.550 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,98 @@
+{
+  "question": "is DenseNet121's int8 accuracy loss a calibration artifact or a property of the architecture?",
+  "calibration_sizes": [
+    200,
+    1000,
+    2000
+  ],
+  "models": {
+    "densenet121": {
+      "keras_accuracy": 0.956442831215971,
+      "variants": {
+        "int8_full_calib200": {
+          "calibration_images": 200,
+          "size_mb": 7.622,
+          "accuracy": 0.8676950998185118,
+          "drop_points": 8.8748,
+          "agreement_with_float": 0.8985480943738657,
+          "convert_seconds": 45.2
+        },
+        "int8_full_calib1000": {
+          "calibration_images": 1000,
+          "size_mb": 7.622,
+          "accuracy": 0.8076225045372051,
+          "drop_points": 14.882,
+          "agreement_with_float": 0.838475499092559,
+          "convert_seconds": 87.7
+        },
+        "int8_full_calib2000": {
+          "calibration_images": 2000,
+          "size_mb": 7.622,
+          "accuracy": 0.822141560798548,
+          "drop_points": 13.4301,
+          "agreement_with_float": 0.852994555353902,
+          "convert_seconds": 137.9
+        },
+        "dynamic_int8_weights": {
+          "size_mb": 7.6795,
+          "accuracy": 0.956442831215971,
+          "drop_points": 0.0,
+          "agreement_with_float": 0.9981851179673321
+        },
+        "int8_float_fallback": {
+          "size_mb": 7.622,
+          "accuracy": 0.8130671506352087,
+          "drop_points": 14.3376,
+          "agreement_with_float": 0.8442831215970962
+        }
+      }
+    },
+    "cnn_v2": {
+      "keras_accuracy": 0.9522686025408349,
+      "variants": {
+        "int8_full_calib200": {
+          "calibration_images": 200,
+          "size_mb": 1.4347,
+          "accuracy": 0.9519056261343013,
+          "drop_points": 0.0363,
+          "agreement_with_float": 0.9981851179673321,
+          "convert_seconds": 10.3
+        },
+        "int8_full_calib1000": {
+          "calibration_images": 1000,
+          "size_mb": 1.4347,
+          "accuracy": 0.9517241379310345,
+          "drop_points": 0.0544,
+          "agreement_with_float": 0.9987295825771325,
+          "convert_seconds": 18.6
+        },
+        "int8_full_calib2000": {
+          "calibration_images": 2000,
+          "size_mb": 1.4347,
+          "accuracy": 0.9513611615245009,
+          "drop_points": 0.0907,
+          "agreement_with_float": 0.9983666061705989,
+          "convert_seconds": 29.5
+        },
+        "dynamic_int8_weights": {
+          "size_mb": 1.4087,
+          "accuracy": 0.9522686025408349,
+          "drop_points": 0.0,
+          "agreement_with_float": 1.0
+        },
+        "int8_float_fallback": {
+          "size_mb": 1.4347,
+          "accuracy": 0.9520871143375681,
+          "drop_points": 0.0181,
+          "agreement_with_float": 0.9980036297640653
+        }
+      }
+    }
+  },
+  "conclusion": [
+    "Calibration set size is not the cause, and more of it does not help: the loss goes from 8.87 points at 200 images to 13.43 at 2000, so the scales are not being starved of data -- a wider observed range simply makes the per-tensor step coarser.",
+    "Quantizing WEIGHTS to int8 and leaving activations in float costs 0.00 points at 7.68 MB (99.8% agreement with the float model). The weights are therefore not the problem: the entire loss comes from quantizing ACTIVATIONS, which is what DenseNet's concatenated feature maps make hard -- one scale and zero-point per tensor has to span channels drawn from many different depths.",
+    "Deployment consequence: dynamic-range int8 gives the same file size as full-integer quantization with none of the loss, so it is the right target unless the hardware genuinely has no float unit.",
+    "Allowing float fallback for the ops the converter cannot represent costs 14.34 points at 7.62 MB."
+  ]
+}

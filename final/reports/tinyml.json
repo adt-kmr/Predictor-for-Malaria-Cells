@@ -1,0 +1,256 @@
+{
+  "variants": [
+    "float32",
+    "float16",
+    "int8"
+  ],
+  "representative_images": 200,
+  "representative_source": "training split only (never inner_val or test)",
+  "latency": "batch 1, 60 runs after 10 warm-up, CPU with 16 threads",
+  "eval": "full held-out test set (5510 images) for every variant",
+  "models": {
+    "cnn_v1": {
+      "label": "Custom CNN v1",
+      "img_size": 64,
+      "params": 160193,
+      "keras_file": "cnn_v1.keras",
+      "keras_size_mb": 1.998,
+      "keras_reference": {
+        "accuracy": 0.9493647912885662,
+        "roc_auc": 0.985356701723644,
+        "missed_infections": 199,
+        "false_alarms": 80
+      },
+      "variants": {
+        "float32": {
+          "file": "models/tflite/cnn_v1_float32.tflite",
+          "converted_via": "from_keras_model",
+          "size_mb": 0.6454,
+          "compression_vs_keras": 3.1,
+          "compression_vs_tflite_float32": 1.0,
+          "accuracy": 0.9493647912885662,
+          "roc_auc": 0.9853567017236439,
+          "sensitivity": 0.9277676950998185,
+          "specificity": 0.9709618874773139,
+          "missed_infections": 199,
+          "false_alarms": 80,
+          "accuracy_drop_points_vs_keras": 0.0,
+          "prediction_agreement_with_keras": 1.0,
+          "latency": {
+            "median_ms": 2.3219154995786084,
+            "mean_ms": 2.251892516612012,
+            "p90_ms": 3.1246249001014803
+          },
+          "mc_dropout_50_pass_ms": 116.1,
+          "convert_seconds": 4.0
+        },
+        "float16": {
+          "file": "models/tflite/cnn_v1_float16.tflite",
+          "converted_via": "from_keras_model",
+          "size_mb": 0.328,
+          "compression_vs_keras": 6.09,
+          "compression_vs_tflite_float32": 1.97,
+          "accuracy": 0.9493647912885662,
+          "roc_auc": 0.9853560429642854,
+          "sensitivity": 0.9277676950998185,
+          "specificity": 0.9709618874773139,
+          "missed_infections": 199,
+          "false_alarms": 80,
+          "accuracy_drop_points_vs_keras": 0.0,
+          "prediction_agreement_with_keras": 1.0,
+          "latency": {
+            "median_ms": 0.6651775001955684,
+            "mean_ms": 0.9031435500673979,
+            "p90_ms": 1.809304999824235
+          },
+          "mc_dropout_50_pass_ms": 33.3,
+          "convert_seconds": 3.9
+        },
+        "int8": {
+          "file": "models/tflite/cnn_v1_int8.tflite",
+          "converted_via": "from_keras_model",
+          "size_mb": 0.1839,
+          "compression_vs_keras": 10.87,
+          "compression_vs_tflite_float32": 3.51,
+          "accuracy": 0.9395644283121597,
+          "roc_auc": 0.9780822197555343,
+          "sensitivity": 0.9401088929219601,
+          "specificity": 0.9390199637023593,
+          "missed_infections": 165,
+          "false_alarms": 168,
+          "accuracy_drop_points_vs_keras": 0.98,
+          "prediction_agreement_with_keras": 0.9778584392014519,
+          "latency": {
+            "median_ms": 1.9173524997313507,
+            "mean_ms": 1.9592594166321458,
+            "p90_ms": 2.5555931998496817
+          },
+          "mc_dropout_50_pass_ms": 95.9,
+          "convert_seconds": 3.4
+        }
+      }
+    },
+    "cnn_v2": {
+      "label": "Custom CNN v2 (residual + SE)",
+      "img_size": 64,
+      "params": 1351837,
+      "keras_file": "cnn_v2_aug.h5",
+      "keras_size_mb": 16.473,
+      "keras_reference": {
+        "accuracy": 0.9522686025408349,
+        "roc_auc": 0.986961044265335,
+        "missed_infections": 164,
+        "false_alarms": 99
+      },
+      "variants": {
+        "float32": {
+          "file": "models/tflite/cnn_v2_float32.tflite",
+          "converted_via": "from_keras_model",
+          "size_mb": 5.4065,
+          "compression_vs_keras": 3.05,
+          "compression_vs_tflite_float32": 1.0,
+          "accuracy": 0.9522686025408349,
+          "roc_auc": 0.9869610442653352,
+          "sensitivity": 0.9404718693284937,
+          "specificity": 0.964065335753176,
+          "missed_infections": 164,
+          "false_alarms": 99,
+          "accuracy_drop_points_vs_keras": 0.0,
+          "prediction_agreement_with_keras": 1.0,
+          "latency": {
+            "median_ms": 0.9452354997847578,
+            "mean_ms": 0.9674571666740425,
+            "p90_ms": 1.0390182999799435
+          },
+          "mc_dropout_50_pass_ms": 47.3,
+          "convert_seconds": 10.8
+        },
+        "float16": {
+          "file": "models/tflite/cnn_v2_float16.tflite",
+          "converted_via": "from_keras_model",
+          "size_mb": 2.7194,
+          "compression_vs_keras": 6.06,
+          "compression_vs_tflite_float32": 1.99,
+          "accuracy": 0.9524500907441016,
+          "roc_auc": 0.9869701351444824,
+          "sensitivity": 0.9404718693284937,
+          "specificity": 0.9644283121597096,
+          "missed_infections": 164,
+          "false_alarms": 98,
+          "accuracy_drop_points_vs_keras": -0.0181,
+          "prediction_agreement_with_keras": 0.9998185117967332,
+          "latency": {
+            "median_ms": 0.9876025001176458,
+            "mean_ms": 1.0118540167241008,
+            "p90_ms": 1.1119999996481056
+          },
+          "mc_dropout_50_pass_ms": 49.4,
+          "convert_seconds": 10.1
+        },
+        "int8": {
+          "file": "models/tflite/cnn_v2_int8.tflite",
+          "converted_via": "from_keras_model",
+          "size_mb": 1.4347,
+          "compression_vs_keras": 11.48,
+          "compression_vs_tflite_float32": 3.77,
+          "accuracy": 0.9519056261343013,
+          "roc_auc": 0.986579820224571,
+          "sensitivity": 0.9408348457350272,
+          "specificity": 0.9629764065335753,
+          "missed_infections": 163,
+          "false_alarms": 102,
+          "accuracy_drop_points_vs_keras": 0.0363,
+          "prediction_agreement_with_keras": 0.9985480943738657,
+          "latency": {
+            "median_ms": 0.7881349997660436,
+            "mean_ms": 1.7533663332718181,
+            "p90_ms": 3.9403434006089846
+          },
+          "mc_dropout_50_pass_ms": 39.4,
+          "convert_seconds": 9.9
+        }
+      }
+    },
+    "densenet121": {
+      "label": "DenseNet121 (full fine-tune)",
+      "img_size": 96,
+      "params": 7300161,
+      "keras_file": "densenet121_aug.h5",
+      "keras_size_mb": 88.644,
+      "keras_reference": {
+        "accuracy": 0.956442831215971,
+        "roc_auc": 0.994709701219693,
+        "missed_infections": 202,
+        "false_alarms": 38
+      },
+      "variants": {
+        "float32": {
+          "file": "models/tflite/densenet121_float32.tflite",
+          "converted_via": "from_keras_model",
+          "size_mb": 28.9529,
+          "compression_vs_keras": 3.06,
+          "compression_vs_tflite_float32": 1.0,
+          "accuracy": 0.956442831215971,
+          "roc_auc": 0.994709767095629,
+          "sensitivity": 0.9266787658802178,
+          "specificity": 0.9862068965517241,
+          "missed_infections": 202,
+          "false_alarms": 38,
+          "accuracy_drop_points_vs_keras": 0.0,
+          "prediction_agreement_with_keras": 1.0,
+          "latency": {
+            "median_ms": 4.624828500254807,
+            "mean_ms": 4.965325533309321,
+            "p90_ms": 5.746839799576264
+          },
+          "mc_dropout_50_pass_ms": 231.2,
+          "convert_seconds": 47.6
+        },
+        "float16": {
+          "file": "models/tflite/densenet121_float16.tflite",
+          "converted_via": "from_keras_model",
+          "size_mb": 14.5695,
+          "compression_vs_keras": 6.08,
+          "compression_vs_tflite_float32": 1.99,
+          "accuracy": 0.9566243194192378,
+          "roc_auc": 0.9946997539533795,
+          "sensitivity": 0.9270417422867514,
+          "specificity": 0.9862068965517241,
+          "missed_infections": 201,
+          "false_alarms": 38,
+          "accuracy_drop_points_vs_keras": -0.0181,
+          "prediction_agreement_with_keras": 0.9998185117967332,
+          "latency": {
+            "median_ms": 4.204117499739368,
+            "mean_ms": 4.971466983276211,
+            "p90_ms": 5.696556299517397
+          },
+          "mc_dropout_50_pass_ms": 210.2,
+          "convert_seconds": 45.0
+        },
+        "int8": {
+          "file": "models/tflite/densenet121_int8.tflite",
+          "converted_via": "from_keras_model",
+          "size_mb": 7.622,
+          "compression_vs_keras": 11.63,
+          "compression_vs_tflite_float32": 3.8,
+          "accuracy": 0.8642468239564428,
+          "roc_auc": 0.9913899493084674,
+          "sensitivity": 0.7299455535390199,
+          "specificity": 0.9985480943738657,
+          "missed_infections": 744,
+          "false_alarms": 4,
+          "accuracy_drop_points_vs_keras": 9.2196,
+          "prediction_agreement_with_keras": 0.8950998185117968,
+          "latency": {
+            "median_ms": 3.0694899996888125,
+            "mean_ms": 6.678636766688821,
+            "p90_ms": 8.511638000163657
+          },
+          "mc_dropout_50_pass_ms": 153.5,
+          "convert_seconds": 45.1
+        }
+      }
+    }
+  }
+}

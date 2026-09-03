@@ -1,0 +1,363 @@
+[info] TF 2.17.1 | cores 16 | GPUs []
+[info] input 64x64 | batch 32 | data D:\Malaria Project\Predictor-for-Malaria-Cells\cell_images
+Found 22048 images belonging to 2 classes.
+Found 5510 images belonging to 2 classes.
+[info] class_indices: {'Parasitized': 0, 'Uninfected': 1}
+[info] train 22048 | val 5510 | steps/epoch 689
+
+=== Learning-rate search ===
+
+--- probing lr=0.001 for 2 epochs ---
+Epoch 1/2
+689/689 - 285s - 413ms/step - accuracy: 0.9156 - loss: 0.2173 - val_accuracy: 0.9426 - val_loss: 0.2058
+Epoch 2/2
+689/689 - 235s - 342ms/step - accuracy: 0.9590 - loss: 0.1370 - val_accuracy: 0.9269 - val_loss: 0.2725
+WARNING:tensorflow:From C:\Users\ragha\AppData\Local\Programs\Python\Python311\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+
+--- probing lr=0.0001 for 2 epochs ---
+Epoch 1/2
+689/689 - 243s - 353ms/step - accuracy: 0.8290 - loss: 0.3609 - val_accuracy: 0.8338 - val_loss: 0.5943
+Epoch 2/2
+689/689 - 259s - 376ms/step - accuracy: 0.9534 - loss: 0.1518 - val_accuracy: 0.9312 - val_loss: 0.2908
+
+--- probing lr=1e-05 for 2 epochs ---
+Epoch 1/2
+689/689 - 266s - 386ms/step - accuracy: 0.5570 - loss: 0.7073 - val_accuracy: 0.5753 - val_loss: 0.6776
+Epoch 2/2
+689/689 - 257s - 374ms/step - accuracy: 0.6585 - loss: 0.6229 - val_accuracy: 0.5911 - val_loss: 0.7117
+
+Learning-rate search results:
+     lr  val_accuracy  val_loss  elapsed_seconds
+0.00100      0.926860  0.272521       520.272139
+0.00010      0.931216  0.290777       502.108544
+0.00001      0.591107  0.711658       523.123986
+
+[info] selected lr=0.001
+Model: "Custom_Malaria_CNN_v2"
++--------------------------------------------------------------------------+
+| Layer (type)        | Output Shape      |    Param # | Connected to      |
+|---------------------+-------------------+------------+-------------------|
+| input_image         | (None, 64, 64, 3) |          0 | -                 |
+| (InputLayer)        |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stem_conv (Conv2D)  | (None, 64, 64,    |        896 | input_image[0][0] |
+|                     | 32)               |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stem_bn             | (None, 64, 64,    |        128 | stem_conv[0][0]   |
+| (BatchNormalizatio… | 32)               |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stem_relu           | (None, 64, 64,    |          0 | stem_bn[0][0]     |
+| (Activation)        | 32)               |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage1_conv_a       | (None, 64, 64,    |      9,248 | stem_relu[0][0]   |
+| (Conv2D)            | 32)               |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage1_bn_a         | (None, 64, 64,    |        128 | stage1_conv_a[0]… |
+| (BatchNormalizatio… | 32)               |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage1_relu_a       | (None, 64, 64,    |          0 | stage1_bn_a[0][0] |
+| (Activation)        | 32)               |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage1_conv_b       | (None, 64, 64,    |      9,248 | stage1_relu_a[0]… |
+| (Conv2D)            | 32)               |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage1_bn_b         | (None, 64, 64,    |        128 | stage1_conv_b[0]… |
+| (BatchNormalizatio… | 32)               |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage1_add (Add)    | (None, 64, 64,    |          0 | stage1_bn_b[0][0… |
+|                     | 32)               |            | stem_relu[0][0]   |
+|---------------------+-------------------+------------+-------------------|
+| stage1_relu_out     | (None, 64, 64,    |          0 | stage1_add[0][0]  |
+| (Activation)        | 32)               |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage1_se_squeeze   | (None, 32)        |          0 | stage1_relu_out[… |
+| (GlobalAveragePool… |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage1_se_fc1       | (None, 4)         |        132 | stage1_se_squeez… |
+| (Dense)             |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage1_se_fc2       | (None, 32)        |        160 | stage1_se_fc1[0]… |
+| (Dense)             |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage1_se_reshape   | (None, 1, 1, 32)  |          0 | stage1_se_fc2[0]… |
+| (Reshape)           |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage1_se_scale     | (None, 64, 64,    |          0 | stage1_relu_out[… |
+| (Multiply)          | 32)               |            | stage1_se_reshap… |
+|---------------------+-------------------+------------+-------------------|
+| stage1_pool         | (None, 32, 32,    |          0 | stage1_se_scale[… |
+| (MaxPooling2D)      | 32)               |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage1_drop         | (None, 32, 32,    |          0 | stage1_pool[0][0] |
+| (Dropout)           | 32)               |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage2_conv_a       | (None, 32, 32,    |     18,496 | stage1_drop[0][0] |
+| (Conv2D)            | 64)               |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage2_bn_a         | (None, 32, 32,    |        256 | stage2_conv_a[0]… |
+| (BatchNormalizatio… | 64)               |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage2_relu_a       | (None, 32, 32,    |          0 | stage2_bn_a[0][0] |
+| (Activation)        | 64)               |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage2_conv_b       | (None, 32, 32,    |     36,928 | stage2_relu_a[0]… |
+| (Conv2D)            | 64)               |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage2_proj         | (None, 32, 32,    |      2,112 | stage1_drop[0][0] |
+| (Conv2D)            | 64)               |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage2_bn_b         | (None, 32, 32,    |        256 | stage2_conv_b[0]… |
+| (BatchNormalizatio… | 64)               |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage2_proj_bn      | (None, 32, 32,    |        256 | stage2_proj[0][0] |
+| (BatchNormalizatio… | 64)               |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage2_add (Add)    | (None, 32, 32,    |          0 | stage2_bn_b[0][0… |
+|                     | 64)               |            | stage2_proj_bn[0… |
+|---------------------+-------------------+------------+-------------------|
+| stage2_relu_out     | (None, 32, 32,    |          0 | stage2_add[0][0]  |
+| (Activation)        | 64)               |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage2_se_squeeze   | (None, 64)        |          0 | stage2_relu_out[… |
+| (GlobalAveragePool… |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage2_se_fc1       | (None, 8)         |        520 | stage2_se_squeez… |
+| (Dense)             |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage2_se_fc2       | (None, 64)        |        576 | stage2_se_fc1[0]… |
+| (Dense)             |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage2_se_reshape   | (None, 1, 1, 64)  |          0 | stage2_se_fc2[0]… |
+| (Reshape)           |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage2_se_scale     | (None, 32, 32,    |          0 | stage2_relu_out[… |
+| (Multiply)          | 64)               |            | stage2_se_reshap… |
+|---------------------+-------------------+------------+-------------------|
+| stage2_pool         | (None, 16, 16,    |          0 | stage2_se_scale[… |
+| (MaxPooling2D)      | 64)               |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage2_drop         | (None, 16, 16,    |          0 | stage2_pool[0][0] |
+| (Dropout)           | 64)               |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage3_conv_a       | (None, 16, 16,    |     73,856 | stage2_drop[0][0] |
+| (Conv2D)            | 128)              |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage3_bn_a         | (None, 16, 16,    |        512 | stage3_conv_a[0]… |
+| (BatchNormalizatio… | 128)              |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage3_relu_a       | (None, 16, 16,    |          0 | stage3_bn_a[0][0] |
+| (Activation)        | 128)              |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage3_conv_b       | (None, 16, 16,    |    147,584 | stage3_relu_a[0]… |
+| (Conv2D)            | 128)              |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage3_proj         | (None, 16, 16,    |      8,320 | stage2_drop[0][0] |
+| (Conv2D)            | 128)              |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage3_bn_b         | (None, 16, 16,    |        512 | stage3_conv_b[0]… |
+| (BatchNormalizatio… | 128)              |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage3_proj_bn      | (None, 16, 16,    |        512 | stage3_proj[0][0] |
+| (BatchNormalizatio… | 128)              |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage3_add (Add)    | (None, 16, 16,    |          0 | stage3_bn_b[0][0… |
+|                     | 128)              |            | stage3_proj_bn[0… |
+|---------------------+-------------------+------------+-------------------|
+| stage3_relu_out     | (None, 16, 16,    |          0 | stage3_add[0][0]  |
+| (Activation)        | 128)              |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage3_se_squeeze   | (None, 128)       |          0 | stage3_relu_out[… |
+| (GlobalAveragePool… |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage3_se_fc1       | (None, 16)        |      2,064 | stage3_se_squeez… |
+| (Dense)             |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage3_se_fc2       | (None, 128)       |      2,176 | stage3_se_fc1[0]… |
+| (Dense)             |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage3_se_reshape   | (None, 1, 1, 128) |          0 | stage3_se_fc2[0]… |
+| (Reshape)           |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage3_se_scale     | (None, 16, 16,    |          0 | stage3_relu_out[… |
+| (Multiply)          | 128)              |            | stage3_se_reshap… |
+|---------------------+-------------------+------------+-------------------|
+| stage3_pool         | (None, 8, 8, 128) |          0 | stage3_se_scale[… |
+| (MaxPooling2D)      |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage3_drop         | (None, 8, 8, 128) |          0 | stage3_pool[0][0] |
+| (Dropout)           |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage4_conv_a       | (None, 8, 8, 256) |    295,168 | stage3_drop[0][0] |
+| (Conv2D)            |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage4_bn_a         | (None, 8, 8, 256) |      1,024 | stage4_conv_a[0]… |
+| (BatchNormalizatio… |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage4_relu_a       | (None, 8, 8, 256) |          0 | stage4_bn_a[0][0] |
+| (Activation)        |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage4_conv_b       | (None, 8, 8, 256) |    590,080 | stage4_relu_a[0]… |
+| (Conv2D)            |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage4_proj         | (None, 8, 8, 256) |     33,024 | stage3_drop[0][0] |
+| (Conv2D)            |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage4_bn_b         | (None, 8, 8, 256) |      1,024 | stage4_conv_b[0]… |
+| (BatchNormalizatio… |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage4_proj_bn      | (None, 8, 8, 256) |      1,024 | stage4_proj[0][0] |
+| (BatchNormalizatio… |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage4_add (Add)    | (None, 8, 8, 256) |          0 | stage4_bn_b[0][0… |
+|                     |                   |            | stage4_proj_bn[0… |
+|---------------------+-------------------+------------+-------------------|
+| stage4_relu_out     | (None, 8, 8, 256) |          0 | stage4_add[0][0]  |
+| (Activation)        |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage4_se_squeeze   | (None, 256)       |          0 | stage4_relu_out[… |
+| (GlobalAveragePool… |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage4_se_fc1       | (None, 32)        |      8,224 | stage4_se_squeez… |
+| (Dense)             |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage4_se_fc2       | (None, 256)       |      8,448 | stage4_se_fc1[0]… |
+| (Dense)             |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage4_se_reshape   | (None, 1, 1, 256) |          0 | stage4_se_fc2[0]… |
+| (Reshape)           |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage4_se_scale     | (None, 8, 8, 256) |          0 | stage4_relu_out[… |
+| (Multiply)          |                   |            | stage4_se_reshap… |
+|---------------------+-------------------+------------+-------------------|
+| stage4_pool         | (None, 4, 4, 256) |          0 | stage4_se_scale[… |
+| (MaxPooling2D)      |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| stage4_drop         | (None, 4, 4, 256) |          0 | stage4_pool[0][0] |
+| (Dropout)           |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| gap_layer           | (None, 256)       |          0 | stage4_drop[0][0] |
+| (GlobalAveragePool… |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| dense_1 (Dense)     | (None, 256)       |     65,792 | gap_layer[0][0]   |
+|---------------------+-------------------+------------+-------------------|
+| drop_dense_1        | (None, 256)       |          0 | dense_1[0][0]     |
+| (Dropout)           |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| dense_2 (Dense)     | (None, 128)       |     32,896 | drop_dense_1[0][… |
+|---------------------+-------------------+------------+-------------------|
+| drop_dense_2        | (None, 128)       |          0 | dense_2[0][0]     |
+| (Dropout)           |                   |            |                   |
+|---------------------+-------------------+------------+-------------------|
+| classifier (Dense)  | (None, 1)         |        129 | drop_dense_2[0][… |
++--------------------------------------------------------------------------+
+ Total params: 1,351,837 (5.16 MB)
+ Trainable params: 1,348,957 (5.15 MB)
+ Non-trainable params: 2,880 (11.25 KB)
+
+=== Full training (up to 40 epochs, EarlyStopping patience 5) ===
+Epoch 1/40
+
+Epoch 1: val_loss improved from None to 0.36850, saving model to D:\Malaria Project\Predictor-for-Malaria-Cells\new things\models\custom_cnn_v2_model.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 1: finished saving model to D:\Malaria Project\Predictor-for-Malaria-Cells\new things\models\custom_cnn_v2_model.h5
+689/689 - 266s - 386ms/step - accuracy: 0.9343 - auc: 0.9750 - loss: 0.1896 - precision: 0.9255 - recall: 0.9447 - val_accuracy: 0.9038 - val_auc: 0.9802 - val_loss: 0.3685 - val_precision: 0.8433 - val_recall: 0.9920 - learning_rate: 0.0010
+Epoch 2/40
+
+Epoch 2: val_loss improved from 0.36850 to 0.25730, saving model to D:\Malaria Project\Predictor-for-Malaria-Cells\new things\models\custom_cnn_v2_model.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 2: finished saving model to D:\Malaria Project\Predictor-for-Malaria-Cells\new things\models\custom_cnn_v2_model.h5
+689/689 - 256s - 371ms/step - accuracy: 0.9590 - auc: 0.9852 - loss: 0.1351 - precision: 0.9522 - recall: 0.9664 - val_accuracy: 0.9309 - val_auc: 0.9694 - val_loss: 0.2573 - val_precision: 0.8856 - val_recall: 0.9895 - learning_rate: 0.0010
+Epoch 3/40
+
+Epoch 3: val_loss did not improve from 0.25730
+689/689 - 275s - 399ms/step - accuracy: 0.9604 - auc: 0.9883 - loss: 0.1239 - precision: 0.9523 - recall: 0.9692 - val_accuracy: 0.9472 - val_auc: 0.9711 - val_loss: 0.2775 - val_precision: 0.9281 - val_recall: 0.9695 - learning_rate: 0.0010
+Epoch 4/40
+
+Epoch 4: val_loss improved from 0.25730 to 0.19862, saving model to D:\Malaria Project\Predictor-for-Malaria-Cells\new things\models\custom_cnn_v2_model.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 4: finished saving model to D:\Malaria Project\Predictor-for-Malaria-Cells\new things\models\custom_cnn_v2_model.h5
+689/689 - 265s - 385ms/step - accuracy: 0.9630 - auc: 0.9895 - loss: 0.1172 - precision: 0.9557 - recall: 0.9710 - val_accuracy: 0.9466 - val_auc: 0.9812 - val_loss: 0.1986 - val_precision: 0.9181 - val_recall: 0.9808 - learning_rate: 0.0010
+Epoch 5/40
+
+Epoch 5: val_loss did not improve from 0.19862
+689/689 - 257s - 373ms/step - accuracy: 0.9631 - auc: 0.9903 - loss: 0.1143 - precision: 0.9533 - recall: 0.9740 - val_accuracy: 0.7613 - val_auc: 0.9508 - val_loss: 0.7243 - val_precision: 0.6782 - val_recall: 0.9946 - learning_rate: 0.0010
+Epoch 6/40
+
+Epoch 6: val_loss improved from 0.19862 to 0.16655, saving model to D:\Malaria Project\Predictor-for-Malaria-Cells\new things\models\custom_cnn_v2_model.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 6: finished saving model to D:\Malaria Project\Predictor-for-Malaria-Cells\new things\models\custom_cnn_v2_model.h5
+689/689 - 263s - 382ms/step - accuracy: 0.9639 - auc: 0.9910 - loss: 0.1095 - precision: 0.9558 - recall: 0.9728 - val_accuracy: 0.9554 - val_auc: 0.9838 - val_loss: 0.1666 - val_precision: 0.9438 - val_recall: 0.9684 - learning_rate: 0.0010
+Epoch 7/40
+
+Epoch 7: val_loss did not improve from 0.16655
+689/689 - 267s - 388ms/step - accuracy: 0.9647 - auc: 0.9913 - loss: 0.1063 - precision: 0.9562 - recall: 0.9740 - val_accuracy: 0.9392 - val_auc: 0.9746 - val_loss: 0.1893 - val_precision: 0.9031 - val_recall: 0.9840 - learning_rate: 0.0010
+Epoch 8/40
+
+Epoch 8: val_loss did not improve from 0.16655
+689/689 - 253s - 367ms/step - accuracy: 0.9657 - auc: 0.9918 - loss: 0.1030 - precision: 0.9569 - recall: 0.9753 - val_accuracy: 0.9321 - val_auc: 0.9761 - val_loss: 0.2668 - val_precision: 0.8854 - val_recall: 0.9927 - learning_rate: 0.0010
+Epoch 9/40
+
+Epoch 9: val_loss improved from 0.16655 to 0.15351, saving model to D:\Malaria Project\Predictor-for-Malaria-Cells\new things\models\custom_cnn_v2_model.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 9: finished saving model to D:\Malaria Project\Predictor-for-Malaria-Cells\new things\models\custom_cnn_v2_model.h5
+689/689 - 265s - 385ms/step - accuracy: 0.9662 - auc: 0.9925 - loss: 0.0986 - precision: 0.9589 - recall: 0.9741 - val_accuracy: 0.9584 - val_auc: 0.9842 - val_loss: 0.1535 - val_precision: 0.9435 - val_recall: 0.9753 - learning_rate: 0.0010
+Epoch 10/40
+
+Epoch 10: val_loss did not improve from 0.15351
+689/689 - 257s - 373ms/step - accuracy: 0.9668 - auc: 0.9925 - loss: 0.0989 - precision: 0.9579 - recall: 0.9766 - val_accuracy: 0.9367 - val_auc: 0.9831 - val_loss: 0.2215 - val_precision: 0.8924 - val_recall: 0.9931 - learning_rate: 0.0010
+Epoch 11/40
+
+Epoch 11: val_loss did not improve from 0.15351
+689/689 - 254s - 369ms/step - accuracy: 0.9671 - auc: 0.9931 - loss: 0.0951 - precision: 0.9594 - recall: 0.9755 - val_accuracy: 0.9494 - val_auc: 0.9867 - val_loss: 0.1676 - val_precision: 0.9182 - val_recall: 0.9866 - learning_rate: 0.0010
+Epoch 12/40
+
+Epoch 12: val_loss did not improve from 0.15351
+
+Epoch 12: ReduceLROnPlateau reducing learning rate to 0.0005000000237487257.
+689/689 - 266s - 385ms/step - accuracy: 0.9678 - auc: 0.9935 - loss: 0.0922 - precision: 0.9593 - recall: 0.9771 - val_accuracy: 0.9167 - val_auc: 0.9689 - val_loss: 0.2736 - val_precision: 0.8635 - val_recall: 0.9898 - learning_rate: 0.0010
+Epoch 13/40
+
+Epoch 13: val_loss improved from 0.15351 to 0.13624, saving model to D:\Malaria Project\Predictor-for-Malaria-Cells\new things\models\custom_cnn_v2_model.h5
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+Epoch 13: finished saving model to D:\Malaria Project\Predictor-for-Malaria-Cells\new things\models\custom_cnn_v2_model.h5
+689/689 - 263s - 382ms/step - accuracy: 0.9708 - auc: 0.9941 - loss: 0.0860 - precision: 0.9636 - recall: 0.9786 - val_accuracy: 0.9564 - val_auc: 0.9868 - val_loss: 0.1362 - val_precision: 0.9454 - val_recall: 0.9688 - learning_rate: 5.0000e-04
+Epoch 14/40
+
+Epoch 14: val_loss did not improve from 0.13624
+689/689 - 254s - 368ms/step - accuracy: 0.9711 - auc: 0.9950 - loss: 0.0810 - precision: 0.9649 - recall: 0.9778 - val_accuracy: 0.9417 - val_auc: 0.9777 - val_loss: 0.2267 - val_precision: 0.9032 - val_recall: 0.9895 - learning_rate: 5.0000e-04
+Epoch 15/40
+
+Epoch 15: val_loss did not improve from 0.13624
+689/689 - 250s - 363ms/step - accuracy: 0.9726 - auc: 0.9951 - loss: 0.0796 - precision: 0.9667 - recall: 0.9790 - val_accuracy: 0.9448 - val_auc: 0.9787 - val_loss: 0.2321 - val_precision: 0.9075 - val_recall: 0.9906 - learning_rate: 5.0000e-04
+Epoch 16/40
+
+Epoch 16: val_loss did not improve from 0.13624
+
+Epoch 16: ReduceLROnPlateau reducing learning rate to 0.0002500000118743628.
+689/689 - 250s - 363ms/step - accuracy: 0.9734 - auc: 0.9952 - loss: 0.0775 - precision: 0.9677 - recall: 0.9794 - val_accuracy: 0.9581 - val_auc: 0.9840 - val_loss: 0.1445 - val_precision: 0.9431 - val_recall: 0.9750 - learning_rate: 5.0000e-04
+Epoch 17/40
+
+Epoch 17: val_loss did not improve from 0.13624
+689/689 - 236s - 342ms/step - accuracy: 0.9741 - auc: 0.9960 - loss: 0.0722 - precision: 0.9670 - recall: 0.9818 - val_accuracy: 0.9563 - val_auc: 0.9826 - val_loss: 0.1842 - val_precision: 0.9334 - val_recall: 0.9826 - learning_rate: 2.5000e-04
+Epoch 18/40
+
+Epoch 18: val_loss did not improve from 0.13624
+689/689 - 249s - 362ms/step - accuracy: 0.9755 - auc: 0.9961 - loss: 0.0710 - precision: 0.9702 - recall: 0.9810 - val_accuracy: 0.9495 - val_auc: 0.9844 - val_loss: 0.1872 - val_precision: 0.9200 - val_recall: 0.9848 - learning_rate: 2.5000e-04
+Epoch 18: early stopping
+Restoring model weights from the end of the best epoch: 13.
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+[done] epochs ran      : 18
+[done] best epoch      : 13
+[done] best val_loss   : 0.1362
+[done] best val_acc    : 0.9564
+[done] training time   : 77.5 min
+[done] model  -> D:\Malaria Project\Predictor-for-Malaria-Cells\new things\models\custom_cnn_v2_model.h5
+[done] history-> D:\Malaria Project\Predictor-for-Malaria-Cells\new things\reports\custom_cnn_v2_history.json

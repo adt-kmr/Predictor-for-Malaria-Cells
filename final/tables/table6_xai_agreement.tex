@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\caption{Cross-method attribution agreement, measured as the intersection over union of each method's evidence region, defined as its highest-attribution 20\% of pixels. Equal-size regions are what makes the null well defined: two independent regions of that size overlap with expected IoU 0.111, so that is the value each entry should be read against. All three methods explain the model's predicted class.}
+\label{tab:xai_agreement}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Model} & \textbf{Grad-CAM map} & \textbf{GC-SHAP IoU} & \textbf{GC-LIME IoU} & \textbf{LIME-SHAP IoU} & \textbf{GC-SHAP pixel r} \\
+\midrule
+CNN v1 & 16x16 & 0.159 & 0.285 & 0.158 & 0.247 \\
+CNN v2 & 8x8 & 0.148 & 0.249 & 0.143 & 0.224 \\
+DenseNet121 & 3x3 & 0.163 & 0.189 & 0.175 & 0.129 \\
+\bottomrule
+\end{tabular}
+\end{table}

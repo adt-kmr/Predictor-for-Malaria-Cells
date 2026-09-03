@@ -1,0 +1,16 @@
+{
+  "history": {
+    "accuracy": [0.6364, 0.6617, 0.6719],
+    "auc": [0.6825, 0.7197, 0.7329],
+    "loss": [0.6422, 0.6168, 0.6051],
+    "precision": [0.6334, 0.6610, 0.6759],
+    "recall": [0.6475, 0.6637, 0.6606],
+    "val_accuracy": [0.6236, 0.6543, 0.6588],
+    "val_auc": [0.6956, 0.7102, 0.7139],
+    "val_loss": [0.6513, 0.6271, 0.6204],
+    "val_precision": [0.7103, 0.6572, 0.6602],
+    "val_recall": [0.4174, 0.6450, 0.6544]
+  },
+  "epochs_ran": 3,
+  "note": "Recovered from Notebooks/02_Model_Training.ipynb cell 6 saved output. Original run used a hardcoded epochs=3 with no EarlyStopping/ModelCheckpoint/ReduceLROnPlateau callbacks (a demo run, not a converged training run)."
+}

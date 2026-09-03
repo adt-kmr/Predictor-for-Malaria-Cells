@@ -1,0 +1,55 @@
+{
+  "accuracy": {
+    "cnn_v2_aug": {
+      "threshold": 0.9397,
+      "accuracy": 0.9277676950998185,
+      "roc_auc": 0.9871108461434581,
+      "f1_macro": 0.9276606064636448,
+      "sensitivity": 0.9662431941923775,
+      "specificity": 0.8892921960072595,
+      "missed_infections": 93,
+      "false_alarms": 305,
+      "total_errors": 398
+    },
+    "densenet_aug": {
+      "threshold": 0.7718,
+      "accuracy": 0.9656987295825772,
+      "roc_auc": 0.995498170295882,
+      "f1_macro": 0.965696441556324,
+      "sensitivity": 0.9575317604355716,
+      "specificity": 0.9738656987295826,
+      "missed_infections": 117,
+      "false_alarms": 72,
+      "total_errors": 189
+    },
+    "ensemble": {
+      "threshold": 0.7831,
+      "accuracy": 0.9666061705989111,
+      "roc_auc": 0.9947898722336225,
+      "f1_macro": 0.9666061530001037,
+      "sensitivity": 0.9673321234119783,
+      "specificity": 0.9658802177858439,
+      "missed_infections": 90,
+      "false_alarms": 94,
+      "total_errors": 184
+    }
+  },
+  "cost": {
+    "cnn_v2_aug": {
+      "params": 1351837,
+      "weights_mb": 5.614608,
+      "tflite_mb": 5.406496,
+      "int8_mb": 1.408672,
+      "ms_per_img": 3.664116064707438,
+      "mc50_ms": 344.8763117194176
+    },
+    "densenet_aug": {
+      "params": 7300161,
+      "weights_mb": 30.53704,
+      "tflite_mb": 28.9529,
+      "int8_mb": 7.679544,
+      "ms_per_img": 11.542129019896189,
+      "mc50_ms": 1531.8045765161514
+    }
+  }
+}

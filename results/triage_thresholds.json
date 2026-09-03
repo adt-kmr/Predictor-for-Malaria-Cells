@@ -1,1 +1,26 @@
-{"tau_low": 0.006158545613288879, "tau_high": 0.006158545613288879}
+{
+  "_README": "Regenerated from final/reports/mc_dropout.json. The previous contents of this file had tau_low == tau_high == 0.0061585, which makes the YELLOW zone mathematically empty -- the three-zone protocol was serving two zones. Thresholds are model-specific and differ by more than an order of magnitude between models, so applying one model's thresholds to another is meaningless; prefer final/serve.py, which selects the right pair for whichever model it loads.",
+  "_source": "final/reports/mc_dropout.json",
+  "_scheme": "review budget: the most uncertain 10% of cases go to a human, the worst 3% of those to expert microscopy; thresholds are quantiles of the inner_val sigma^2 distribution",
+  "_mc_passes": 50,
+  "_default_model": "densenet121",
+  "tau_low": 0.0003632064472185449,
+  "tau_high": 0.0034398619900457396,
+  "per_model": {
+    "cnn_v1": {
+      "tau_low": 0.005147408833727242,
+      "tau_high": 0.022780343592166893,
+      "mc_passes": 50
+    },
+    "cnn_v2": {
+      "tau_low": 0.002432695846073331,
+      "tau_high": 0.006904009166173628,
+      "mc_passes": 50
+    },
+    "densenet121": {
+      "tau_low": 0.0003632064472185449,
+      "tau_high": 0.0034398619900457396,
+      "mc_passes": 50
+    }
+  }
+}

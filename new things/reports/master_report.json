@@ -1,0 +1,226 @@
+{
+  "accuracy": {
+    "CNN v1 (baseline)": {
+      "accuracy": 0.9482758620689655,
+      "auroc": 0.9804291817220628,
+      "f1_macro": 0.9482635499932048,
+      "precision": 0.9348591549295775,
+      "recall": 0.9637023593466425,
+      "sensitivity": 0.9328493647912885,
+      "specificity": 0.9637023593466425,
+      "ece": 0.016605408669554848,
+      "missed": 185,
+      "false_alarms": 100,
+      "errors": 285,
+      "confusion_matrix": [
+        [
+          2570,
+          185
+        ],
+        [
+          100,
+          2655
+        ]
+      ]
+    },
+    "CNN v1 retrained": {
+      "accuracy": 0.9484573502722323,
+      "auroc": 0.9864979364363095,
+      "f1_macro": 0.9484423449382536,
+      "precision": 0.9336609336609336,
+      "recall": 0.9655172413793104,
+      "sensitivity": 0.9313974591651543,
+      "specificity": 0.9655172413793104,
+      "ece": 0.019455430556091342,
+      "missed": 189,
+      "false_alarms": 95,
+      "errors": 284,
+      "confusion_matrix": [
+        [
+          2566,
+          189
+        ],
+        [
+          95,
+          2660
+        ]
+      ]
+    },
+    "CNN v2 (no aug)": {
+      "accuracy": 0.956442831215971,
+      "auroc": 0.9874269847596023,
+      "f1_macro": 0.956436196223706,
+      "precision": 0.9454481048529932,
+      "recall": 0.9687840290381126,
+      "sensitivity": 0.9441016333938294,
+      "specificity": 0.9687840290381126,
+      "ece": 0.012184071589322817,
+      "missed": 154,
+      "false_alarms": 86,
+      "errors": 240,
+      "confusion_matrix": [
+        [
+          2601,
+          154
+        ],
+        [
+          86,
+          2669
+        ]
+      ]
+    },
+    "DenseNet121 (no aug)": {
+      "accuracy": 0.9577132486388384,
+      "auroc": 0.9911968010645552,
+      "f1_macro": 0.9577101716321467,
+      "precision": 0.9500356887937188,
+      "recall": 0.9662431941923775,
+      "sensitivity": 0.9491833030852994,
+      "specificity": 0.9662431941923775,
+      "ece": 0.011411687173128952,
+      "missed": 140,
+      "false_alarms": 93,
+      "errors": 233,
+      "confusion_matrix": [
+        [
+          2615,
+          140
+        ],
+        [
+          93,
+          2662
+        ]
+      ]
+    },
+    "CNN v2 + aug": {
+      "accuracy": 0.9524500907441016,
+      "auroc": 0.9871108461434581,
+      "f1_macro": 0.9524428475442124,
+      "precision": 0.9415515409139213,
+      "recall": 0.9647912885662432,
+      "sensitivity": 0.9401088929219601,
+      "specificity": 0.9647912885662432,
+      "ece": 0.01660471597514004,
+      "missed": 165,
+      "false_alarms": 97,
+      "errors": 262,
+      "confusion_matrix": [
+        [
+          2590,
+          165
+        ],
+        [
+          97,
+          2658
+        ]
+      ]
+    },
+    "CNN v2 distilled": {
+      "accuracy": 0.9437386569872959,
+      "auroc": 0.9897076755346657,
+      "f1_macro": 0.9436299202786287,
+      "precision": 0.9079079079079079,
+      "recall": 0.9876588021778584,
+      "sensitivity": 0.8998185117967332,
+      "specificity": 0.9876588021778584,
+      "ece": 0.04272003736340201,
+      "missed": 276,
+      "false_alarms": 34,
+      "errors": 310,
+      "confusion_matrix": [
+        [
+          2479,
+          276
+        ],
+        [
+          34,
+          2721
+        ]
+      ]
+    },
+    "DenseNet121 + aug": {
+      "accuracy": 0.9575317604355716,
+      "auroc": 0.995498170295882,
+      "f1_macro": 0.9574941044803575,
+      "precision": 0.9318259677971908,
+      "recall": 0.9872958257713249,
+      "sensitivity": 0.9277676950998185,
+      "specificity": 0.9872958257713249,
+      "ece": 0.016990295706989518,
+      "missed": 199,
+      "false_alarms": 35,
+      "errors": 234,
+      "confusion_matrix": [
+        [
+          2556,
+          199
+        ],
+        [
+          35,
+          2720
+        ]
+      ]
+    },
+    "Ensemble (0.25/0.75)": {
+      "accuracy": 0.9597096188747731,
+      "auroc": 0.9947898722336225,
+      "f1_macro": 0.9596805294553441,
+      "precision": 0.9362728212194282,
+      "recall": 0.9865698729582577,
+      "sensitivity": 0.9328493647912885,
+      "specificity": 0.9865698729582577,
+      "ece": 0.009790505828528612,
+      "missed": 185,
+      "false_alarms": 37,
+      "errors": 222,
+      "confusion_matrix": [
+        [
+          2570,
+          185
+        ],
+        [
+          37,
+          2718
+        ]
+      ]
+    }
+  },
+  "cost": {
+    "CNN v1 (baseline)": {
+      "params": 160193,
+      "input": 64,
+      "weights_mb": 0.699864,
+      "int8_mb": 0.17904,
+      "ms_per_img": 1.9201214114824932,
+      "mc50_ms": 109.01831090450287,
+      "peak_activation_kb": 512.0
+    },
+    "CNN v2 + aug": {
+      "params": 1351837,
+      "input": 64,
+      "weights_mb": 5.614608,
+      "int8_mb": 1.408672,
+      "ms_per_img": 3.6077251036961875,
+      "mc50_ms": 347.5596457719803,
+      "peak_activation_kb": 512.0
+    },
+    "CNN v2 distilled": {
+      "params": 1351837,
+      "input": 64,
+      "weights_mb": 5.614608,
+      "int8_mb": 1.408672,
+      "ms_per_img": 3.5604387521743774,
+      "mc50_ms": 351.0385602712631,
+      "peak_activation_kb": 512.0
+    },
+    "DenseNet121 + aug": {
+      "params": 7300161,
+      "input": 96,
+      "weights_mb": 30.53704,
+      "int8_mb": 7.679544,
+      "ms_per_img": 9.66763993104299,
+      "mc50_ms": 1503.265768289566,
+      "peak_activation_kb": 625.0
+    }
+  }
+}

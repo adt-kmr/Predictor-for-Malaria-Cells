@@ -1,0 +1,5 @@
+# Cached intermediates: regenerable by rerunning the step that wrote them, and large.
+probs/*.npz
+__pycache__/
+# Quantized artifacts are rebuilt by step5_tinyml.py in a couple of minutes.
+models/tflite/

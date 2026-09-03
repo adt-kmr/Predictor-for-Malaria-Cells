@@ -1,0 +1,46 @@
+[info] loading /work/retrain_new_split/models/cnn_v1_new_split.keras
+[info] params 160,193
+[info] scoring inner_val (2204) and test (5510)
+Found 2204 non-validated image filenames belonging to 2 classes.
+/usr/local/lib/python3.11/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:121: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+Found 5510 non-validated image filenames belonging to 2 classes.
+/usr/local/lib/python3.11/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:121: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+[fit ] inner_val accuracy-optimal threshold : 0.570
+[fit ] inner_val 98%-sensitivity threshold  : 0.885
+
+========================================================================================================
+HELD-OUT TEST SET (5510 images, never used for training, early stopping or threshold tuning)
+========================================================================================================
+Configuration                     thr      Acc      AUC      F1    Sens    Spec  Missed  FalseAl  Errors
+--------------------------------------------------------------------------------------------------------
+default cutoff                  0.500   94.94%   0.9854  0.9493  92.78%  97.10%     199       80     279
+inner_val accuracy-tuned        0.570   94.94%   0.9854  0.9493  93.14%  96.73%     189       90     279
+inner_val 98% sensitivity       0.885   92.43%   0.9854  0.9242  96.19%  88.68%     105      312     417
+
+accuracy 95% CI 94.39% - 95.54%   |   AUROC 95% CI 0.9827 - 0.9880   (1,000 bootstrap resamples, thr 0.5)
+
+========================================================================================================
+SAME 5,510 IMAGES — clean retrain vs the optimistically biased originals (both at threshold 0.5)
+========================================================================================================
+Model                                      Eval      Acc      AUC  Missed  FalseAl
+--------------------------------------------------------------------------------------------------------
+CNN v1 baseline (80/20, biased)          biased   94.83%   0.9804     185      100
+CNN v1 retrained (80/20, biased)         biased   94.85%   0.9865     189       95
+CNN v1 retrained (72/8/20, this run)      CLEAN   94.94%   0.9854     199       80
+
+McNemar paired tests (do the disagreements favour one model?)
+--------------------------------------------------------------------------------------------------------
+  new vs CNN v1 baseline (80/20, biased)    new wins   44 | old wins   38 | p=0.5811  not significant   (delta +0.11 pts)
+  new vs CNN v1 retrained (80/20, biased)   new wins   44 | old wins   39 | p=0.6609  not significant   (delta +0.09 pts)
+
+No significant difference from the biased originals (deltas +0.09 to +0.11 pts, all p>=0.05).
+  Selection bias was not detectable for this architecture -- the clean number 
+  stands in for the old one rather than replacing an inflated figure.
+
+Selection-set inflation avoided: this run scores 96.60% on the inner_val it
+  selected against vs 94.94% on held-out test -- a 1.66-point gap.
+
+[done] probs   -> /work/retrain_new_split/reports/cnn_v1_new_split_probs.npz
+[done] results -> /work/retrain_new_split/reports/cnn_v1_new_split_results.json

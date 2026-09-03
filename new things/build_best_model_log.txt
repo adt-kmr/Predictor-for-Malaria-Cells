@@ -1,0 +1,44 @@
+[info] inner_val 2204 | test 5510
+
+[info] scoring cnn_v2_aug (64px, rescale) with 4-view TTA
+Found 2204 non-validated image filenames belonging to 2 classes.
+Found 2204 non-validated image filenames belonging to 2 classes.
+Found 2204 non-validated image filenames belonging to 2 classes.
+Found 2204 non-validated image filenames belonging to 2 classes.
+Found 5510 non-validated image filenames belonging to 2 classes.
+Found 5510 non-validated image filenames belonging to 2 classes.
+Found 5510 non-validated image filenames belonging to 2 classes.
+Found 5510 non-validated image filenames belonging to 2 classes.
+       inner_val acc @0.5  plain=0.9660  tta=0.9660
+WARNING:tensorflow:From C:\Users\ragha\AppData\Local\Programs\Python\Python311\Lib\site-packages\keras\src\backend\common\global_state.py:82: The name tf.reset_default_graph is deprecated. Please use tf.compat.v1.reset_default_graph instead.
+
+
+[info] scoring densenet_aug (96px, densenet) with 4-view TTA
+Found 2204 non-validated image filenames belonging to 2 classes.
+Found 2204 non-validated image filenames belonging to 2 classes.
+Found 2204 non-validated image filenames belonging to 2 classes.
+Found 2204 non-validated image filenames belonging to 2 classes.
+Found 5510 non-validated image filenames belonging to 2 classes.
+Found 5510 non-validated image filenames belonging to 2 classes.
+Found 5510 non-validated image filenames belonging to 2 classes.
+Found 5510 non-validated image filenames belonging to 2 classes.
+       inner_val acc @0.5  plain=0.9755  tta=0.9760
+
+[fit] ensemble weight 0.25*cnn_v2_aug + 0.75*densenet_aug
+[fit] threshold 0.55  (inner_val acc 0.9773)
+
+================================================================================================
+HELD-OUT TEST SET (5,510 images, never used for training, early stopping or tuning)
+================================================================================================
+Configuration                       Accuracy   ROC-AUC       F1   Missed  FalseAl
+------------------------------------------------------------------------------------------------
+cnn_v2_aug (plain, thr 0.5)           95.23%    0.9870   0.9523      164       99
+cnn_v2_aug + TTA (thr 0.5)            95.25%    0.9871   0.9524      165       97
+cnn_v2_aug + TTA + tuned thr          95.26%    0.9871   0.9526      154      107
+densenet_aug (plain, thr 0.5)         95.64%    0.9947   0.9564      202       38
+densenet_aug + TTA (thr 0.5)          95.75%    0.9955   0.9575      199       35
+densenet_aug + TTA + tuned thr        95.99%    0.9955   0.9599      183       38
+ENSEMBLE + TTA (thr 0.5)              95.97%    0.9948   0.9597      185       37
+ENSEMBLE + TTA + tuned thr            96.13%    0.9948   0.9613      172       41
+
+[done] -> D:\Malaria Project\Predictor-for-Malaria-Cells\new things\reports\best_model_results.json

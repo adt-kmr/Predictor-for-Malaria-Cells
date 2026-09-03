@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\caption{The three explainability methods and what each contributes. The cost column is measured on DenseNet121 at 96px on CPU and is the reason the deployed interface runs Grad-CAM on every read and offers LIME and SHAP on demand.}
+\label{tab:xai_methods}
+\begin{tabular}{llllr}
+\toprule
+\textbf{Method} & \textbf{Type} & \textbf{Insight level} & \textbf{Best for} & \textbf{Cost (s/image)} \\
+\midrule
+Grad-CAM & Gradient-based & Regions (feature-map resolution) & CNN-specific localisation & $\sim$0.6 \\
+LIME & Model-agnostic & Superpixel segments & Any classifier, no gradients needed & $\sim$10 \\
+SHAP & Game-theoretic & Pixel-level Shapley values & Fine-grained attribution & $\sim$6 \\
+\bottomrule
+\end{tabular}
+\end{table}

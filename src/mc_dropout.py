@@ -1,3 +1,24 @@
+"""
+Legacy MC Dropout helpers, kept for the notebooks that import them.
+
+**New code should use `final/serve.py` instead.** These functions are correct as far as
+they go -- BatchNorm is pinned to inference mode here, so sigma^2 does measure Dropout
+sampling -- but they carry no knowledge of which model they are being applied to, and that
+is where the serving code went wrong:
+
+  * `get_triage_zone` defaults to tau_low=0.015, tau_high=0.040. Those match no model in
+    this project. The calibrated values are tau_low=5.1e-3 / tau_high=2.3e-2 for CNN v1,
+    2.4e-3 / 6.9e-3 for CNN v2 and 3.6e-4 / 3.4e-3 for DenseNet121 -- more than an order of
+    magnitude apart, so a shared default is meaningless whichever number it holds.
+  * `classify_prediction` hardcodes a 0.5 cutoff. DenseNet121's own operating point is
+    0.771; at 0.5 it misses 199 infections on the held-out test set against 118 at 0.771.
+  * `n_passes` is a free parameter, but sigma^2 from 20 passes is a noisier estimate on a
+    different scale than sigma^2 from 50, and the thresholds were fitted at 50.
+
+`final/serve.py` reads all three of those -- weights, decision threshold, triage cuts --
+out of the pipeline's own result files, keyed by the model being served, so there is
+nothing to keep in sync by hand.
+"""
 import numpy as np
 import tensorflow as tf
 

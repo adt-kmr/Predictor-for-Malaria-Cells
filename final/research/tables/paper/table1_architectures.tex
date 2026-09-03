@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\caption{The architectures compared. `Dropout' counts the Dropout layers live in the inference graph, which is what MC Dropout samples. The Grad-CAM map size is the resolution ceiling on every heatmap that model can produce.}
+\label{tab:architectures}
+\begin{tabular}{lrllrrll}
+\toprule
+\textbf{Model} & \textbf{Params} & \textbf{Input} & \textbf{Preprocessing} & \textbf{Layers} & \textbf{Dropout} & \textbf{Grad-CAM target} & \textbf{Map size} \\
+\midrule
+CNN v1 & 160,193 & 64$\times$64 & rescale & 19 & 5 & \texttt{conv\_3} & $16\times16\times128$ \\
+CNN v2 & 1,351,837 & 64$\times$64 & rescale & 72 & 6 & \texttt{stage4\_se\_scale} & $8\times8\times256$ \\
+DenseNet121 & 7,300,161 & 96$\times$96 & densenet & 432 & 2 & \texttt{relu} & $3\times3\times1024$ \\
+\bottomrule
+\end{tabular}
+\end{table}

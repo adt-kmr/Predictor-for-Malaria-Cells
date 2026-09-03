@@ -1,0 +1,97 @@
+{
+  "cnn_v1": {
+    "key": "cnn_v1",
+    "label": "Custom CNN v1",
+    "file": "cnn_v1.keras",
+    "source": "retrain_new_split/models/cnn_v1_new_split.keras",
+    "size_mb": 1.998,
+    "sha256": "fa5165233c561e8c",
+    "params_total": 160193,
+    "params_trainable": 159745,
+    "layers": 19,
+    "dropout_layers": 5,
+    "input_shape": [
+      null,
+      64,
+      64,
+      3
+    ],
+    "img_size": 64,
+    "preprocessing": "rescale",
+    "gradcam_layer": "conv_3",
+    "gradcam_layer_found": true,
+    "gradcam_layer_shape": [
+      null,
+      16,
+      16,
+      128
+    ],
+    "mc_dropout_capable": true
+  },
+  "cnn_v2": {
+    "key": "cnn_v2",
+    "label": "Custom CNN v2 (residual + SE)",
+    "file": "cnn_v2_aug.h5",
+    "source": "new things/models/best_cnn_v2_aug.h5",
+    "size_mb": 16.473,
+    "sha256": "370eba42bf6ac02c",
+    "params_total": 1351837,
+    "params_trainable": 1348957,
+    "layers": 72,
+    "dropout_layers": 6,
+    "input_shape": [
+      null,
+      64,
+      64,
+      3
+    ],
+    "img_size": 64,
+    "preprocessing": "rescale",
+    "gradcam_layer": "stage4_se_scale",
+    "gradcam_layer_found": true,
+    "gradcam_layer_shape": [
+      null,
+      8,
+      8,
+      256
+    ],
+    "mc_dropout_capable": true
+  },
+  "densenet121": {
+    "key": "densenet121",
+    "label": "DenseNet121 (full fine-tune)",
+    "file": "densenet121_aug.h5",
+    "source": "new things/models/best_densenet_aug.h5",
+    "size_mb": 88.644,
+    "sha256": "f42a5c465a6d9c55",
+    "params_total": 7300161,
+    "params_trainable": 7216513,
+    "layers": 432,
+    "dropout_layers": 2,
+    "input_shape": [
+      null,
+      96,
+      96,
+      3
+    ],
+    "img_size": 96,
+    "preprocessing": "densenet",
+    "gradcam_layer": "relu",
+    "gradcam_layer_found": true,
+    "gradcam_layer_shape": [
+      null,
+      3,
+      3,
+      1024
+    ],
+    "mc_dropout_capable": true
+  },
+  "_ensemble": {
+    "label": "Ensemble (CNN v2 + DenseNet121)",
+    "members": [
+      "cnn_v2",
+      "densenet121"
+    ],
+    "note": "not a file on disk -- a weighted average of member probabilities; the weight and decision threshold are fitted on inner_val by step2"
+  }
+}

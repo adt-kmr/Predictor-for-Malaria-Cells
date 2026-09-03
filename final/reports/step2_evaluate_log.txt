@@ -1,0 +1,32 @@
+
+==============================================================================
+Step 2 -- held-out evaluation of every model
+==============================================================================
+[info] inner_val 2204 (fitting)  |  test 5510 (scored once)
+[warn] not on disk, skipping: resnet50
+[cache] cnn_v1       reusing probs/cnn_v1_probs.npz
+[cache] cnn_v2       reusing probs/cnn_v2_probs.npz
+[cache] densenet121  reusing probs/densenet121_probs.npz
+
+[ens]   weight search on inner_val -> w(cnn_v2)=0.25 w(densenet121)=0.75  (inner_val acc 0.9773)
+
+[test]  cnn_v1        TTA@0.5  acc 0.9485  auc 0.9865  missed 200  false  84
+                      @0.400    acc 0.9485  sens 0.9194  missed 222  false  62
+
+[test]  cnn_v2        TTA@0.5  acc 0.9525  auc 0.9871  missed 165  false  97
+                      @0.580    acc 0.9532  sens 0.9463  missed 148  false 110
+
+[test]  densenet121   TTA@0.5  acc 0.9575  auc 0.9955  missed 199  false  35
+                      @0.520    acc 0.9583  sens 0.9296  missed 194  false  36
+
+[test]  ensemble      TTA@0.5  acc 0.9597  auc 0.9948  missed 185  false  37
+                      @0.550    acc 0.9613  sens 0.9376  missed 172  false  41
+[mcnemar] cnn_v1         vs cnn_v2           38/ 60  p=0.0334  *
+[mcnemar] cnn_v1         vs densenet121      76/126  p=0.0005  *
+[mcnemar] cnn_v1         vs ensemble         51/113  p=0.0000  *
+[mcnemar] cnn_v2         vs densenet121      84/112  p=0.0535
+[mcnemar] cnn_v2         vs ensemble         57/ 97  p=0.0016  *
+[mcnemar] densenet121    vs ensemble         15/ 27  p=0.0884
+[write] reports/evaluation.json
+
+[done] step 2
