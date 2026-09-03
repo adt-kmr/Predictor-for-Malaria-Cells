@@ -1,0 +1,120 @@
+[info] TF 2.17.1 | cores 16 | GPUs []
+[info] input 64x64 | batch 32 | seed 42
+Found 19844 non-validated image filenames belonging to 2 classes.
+Found 2204 non-validated image filenames belonging to 2 classes.
+[info] class_indices: {'Parasitized': 0, 'Uninfected': 1}
+[info] train 19844 | inner_val 2204 | steps/epoch 621
+
+=== Learning-rate search (reused from /work/retrain_new_split/reports/cnn_v1_new_split_history.json) ===
+
+Learning-rate search results:
+     lr  val_accuracy  val_loss  elapsed_seconds
+0.00100      0.936025  0.183823       269.755115
+0.00010      0.674229  0.852983       281.849338
+0.00001      0.637024  0.641254       271.194983
+
+[info] selected lr=0.001
+Model: "Custom_Malaria_CNN"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ input_image (InputLayer)        │ (None, 64, 64, 3)      │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv_1 (Conv2D)                 │ (None, 64, 64, 32)     │           896 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ bn_1 (BatchNormalization)       │ (None, 64, 64, 32)     │           128 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ pool_1 (MaxPooling2D)           │ (None, 32, 32, 32)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ drop_1 (Dropout)                │ (None, 32, 32, 32)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv_2 (Conv2D)                 │ (None, 32, 32, 64)     │        18,496 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ bn_2 (BatchNormalization)       │ (None, 32, 32, 64)     │           256 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ pool_2 (MaxPooling2D)           │ (None, 16, 16, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ drop_2 (Dropout)                │ (None, 16, 16, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv_3 (Conv2D)                 │ (None, 16, 16, 128)    │        73,856 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ bn_3 (BatchNormalization)       │ (None, 16, 16, 128)    │           512 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ pool_3 (MaxPooling2D)           │ (None, 8, 8, 128)      │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ drop_3 (Dropout)                │ (None, 8, 8, 128)      │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ gap_layer                       │ (None, 128)            │             0 │
+│ (GlobalAveragePooling2D)        │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_1 (Dense)                 │ (None, 256)            │        33,024 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ drop_4 (Dropout)                │ (None, 256)            │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_2 (Dense)                 │ (None, 128)            │        32,896 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ drop_5 (Dropout)                │ (None, 128)            │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ classifier (Dense)              │ (None, 1)              │           129 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 160,193 (625.75 KB)
+ Trainable params: 159,745 (624.00 KB)
+ Non-trainable params: 448 (1.75 KB)
+
+=== Full training (up to 40 epochs, EarlyStopping patience 5 on inner_val) ===
+Epoch 1/40
+/usr/local/lib/python3.11/site-packages/keras/src/trainers/data_adapters/py_dataset_adapter.py:121: UserWarning: Your `PyDataset` class should call `super().__init__(**kwargs)` in its constructor. `**kwargs` can include `workers`, `use_multiprocessing`, `max_queue_size`. Do not pass these arguments to `fit()`, as they will be ignored.
+  self._warn_if_super_not_called()
+621/621 - 135s - 218ms/step - accuracy: 0.8335 - auc: 0.9163 - loss: 0.3632 - precision: 0.8175 - recall: 0.8587 - val_accuracy: 0.8498 - val_auc: 0.9737 - val_loss: 0.4332 - val_precision: 0.7701 - val_recall: 0.9973 - learning_rate: 0.0010
+Epoch 2/40
+621/621 - 128s - 207ms/step - accuracy: 0.9485 - auc: 0.9807 - loss: 0.1596 - precision: 0.9323 - recall: 0.9673 - val_accuracy: 0.7350 - val_auc: 0.9638 - val_loss: 0.7244 - val_precision: 0.6536 - val_recall: 1.0000 - learning_rate: 0.0010
+Epoch 3/40
+621/621 - 128s - 206ms/step - accuracy: 0.9541 - auc: 0.9834 - loss: 0.1472 - precision: 0.9394 - recall: 0.9708 - val_accuracy: 0.9560 - val_auc: 0.9882 - val_loss: 0.1303 - val_precision: 0.9358 - val_recall: 0.9791 - learning_rate: 0.0010
+Epoch 4/40
+621/621 - 127s - 204ms/step - accuracy: 0.9544 - auc: 0.9852 - loss: 0.1422 - precision: 0.9408 - recall: 0.9699 - val_accuracy: 0.8779 - val_auc: 0.9785 - val_loss: 0.3141 - val_precision: 0.8087 - val_recall: 0.9900 - learning_rate: 0.0010
+Epoch 5/40
+621/621 - 128s - 206ms/step - accuracy: 0.9569 - auc: 0.9869 - loss: 0.1324 - precision: 0.9443 - recall: 0.9710 - val_accuracy: 0.9632 - val_auc: 0.9900 - val_loss: 0.1243 - val_precision: 0.9603 - val_recall: 0.9664 - learning_rate: 0.0010
+Epoch 6/40
+621/621 - 128s - 205ms/step - accuracy: 0.9586 - auc: 0.9886 - loss: 0.1236 - precision: 0.9471 - recall: 0.9715 - val_accuracy: 0.9555 - val_auc: 0.9877 - val_loss: 0.1321 - val_precision: 0.9313 - val_recall: 0.9837 - learning_rate: 0.0010
+Epoch 7/40
+621/621 - 128s - 207ms/step - accuracy: 0.9592 - auc: 0.9880 - loss: 0.1255 - precision: 0.9480 - recall: 0.9717 - val_accuracy: 0.9614 - val_auc: 0.9890 - val_loss: 0.1222 - val_precision: 0.9488 - val_recall: 0.9755 - learning_rate: 0.0010
+Epoch 8/40
+621/621 - 128s - 206ms/step - accuracy: 0.9604 - auc: 0.9888 - loss: 0.1203 - precision: 0.9493 - recall: 0.9728 - val_accuracy: 0.9446 - val_auc: 0.9850 - val_loss: 0.1619 - val_precision: 0.9104 - val_recall: 0.9864 - learning_rate: 0.0010
+Epoch 9/40
+621/621 - 128s - 207ms/step - accuracy: 0.9592 - auc: 0.9893 - loss: 0.1198 - precision: 0.9477 - recall: 0.9721 - val_accuracy: 0.9569 - val_auc: 0.9869 - val_loss: 0.1298 - val_precision: 0.9352 - val_recall: 0.9819 - learning_rate: 0.0010
+Epoch 10/40
+
+Epoch 10: ReduceLROnPlateau reducing learning rate to 0.0005000000237487257.
+621/621 - 129s - 208ms/step - accuracy: 0.9628 - auc: 0.9903 - loss: 0.1139 - precision: 0.9505 - recall: 0.9764 - val_accuracy: 0.9483 - val_auc: 0.9862 - val_loss: 0.1549 - val_precision: 0.9144 - val_recall: 0.9891 - learning_rate: 0.0010
+Epoch 11/40
+621/621 - 127s - 205ms/step - accuracy: 0.9642 - auc: 0.9914 - loss: 0.1066 - precision: 0.9528 - recall: 0.9767 - val_accuracy: 0.9664 - val_auc: 0.9894 - val_loss: 0.1101 - val_precision: 0.9541 - val_recall: 0.9800 - learning_rate: 5.0000e-04
+Epoch 12/40
+621/621 - 128s - 206ms/step - accuracy: 0.9644 - auc: 0.9920 - loss: 0.1030 - precision: 0.9541 - recall: 0.9758 - val_accuracy: 0.9623 - val_auc: 0.9889 - val_loss: 0.1190 - val_precision: 0.9465 - val_recall: 0.9800 - learning_rate: 5.0000e-04
+Epoch 13/40
+621/621 - 129s - 208ms/step - accuracy: 0.9660 - auc: 0.9923 - loss: 0.1006 - precision: 0.9557 - recall: 0.9773 - val_accuracy: 0.9660 - val_auc: 0.9910 - val_loss: 0.1037 - val_precision: 0.9564 - val_recall: 0.9764 - learning_rate: 5.0000e-04
+Epoch 14/40
+621/621 - 127s - 205ms/step - accuracy: 0.9655 - auc: 0.9920 - loss: 0.1033 - precision: 0.9542 - recall: 0.9779 - val_accuracy: 0.9651 - val_auc: 0.9863 - val_loss: 0.1353 - val_precision: 0.9492 - val_recall: 0.9828 - learning_rate: 5.0000e-04
+Epoch 15/40
+621/621 - 127s - 205ms/step - accuracy: 0.9671 - auc: 0.9931 - loss: 0.0960 - precision: 0.9575 - recall: 0.9776 - val_accuracy: 0.9660 - val_auc: 0.9896 - val_loss: 0.1211 - val_precision: 0.9622 - val_recall: 0.9701 - learning_rate: 5.0000e-04
+Epoch 16/40
+
+Epoch 16: ReduceLROnPlateau reducing learning rate to 0.0002500000118743628.
+621/621 - 127s - 204ms/step - accuracy: 0.9662 - auc: 0.9928 - loss: 0.0985 - precision: 0.9550 - recall: 0.9784 - val_accuracy: 0.9682 - val_auc: 0.9885 - val_loss: 0.1286 - val_precision: 0.9503 - val_recall: 0.9882 - learning_rate: 5.0000e-04
+Epoch 17/40
+621/621 - 128s - 207ms/step - accuracy: 0.9672 - auc: 0.9937 - loss: 0.0915 - precision: 0.9572 - recall: 0.9781 - val_accuracy: 0.9660 - val_auc: 0.9891 - val_loss: 0.1171 - val_precision: 0.9564 - val_recall: 0.9764 - learning_rate: 2.5000e-04
+Epoch 18/40
+621/621 - 136s - 219ms/step - accuracy: 0.9697 - auc: 0.9944 - loss: 0.0867 - precision: 0.9594 - recall: 0.9809 - val_accuracy: 0.9673 - val_auc: 0.9901 - val_loss: 0.1154 - val_precision: 0.9598 - val_recall: 0.9755 - learning_rate: 2.5000e-04
+Epoch 18: early stopping
+Restoring model weights from the end of the best epoch: 13.
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+
+[done] epochs ran          : 18 (early stopped)
+[done] best epoch          : 13
+[done] best inner_val loss : 0.1037
+[done] best inner_val acc  : 0.9660
+[done] training time       : 38.6 min
+[done] model   -> /work/retrain_new_split/models/cnn_v1_new_split.keras
+[done] model   -> /work/retrain_new_split/models/cnn_v1_new_split.h5
+[done] history -> /work/retrain_new_split/reports/cnn_v1_new_split_history.json
+
+[next] python evaluate_cnn_v1.py   # scores the held-out test set

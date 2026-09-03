@@ -1,0 +1,8 @@
+train     : 19,844 images (72.0%)   Parasitized=9,922  Uninfected=9,922
+inner_val :  2,204 images ( 8.0%)   Parasitized=1,102  Uninfected=1,102
+test      :  5,510 images (20.0%)   Parasitized=2,755  Uninfected=2,755
+total     : 27,558 images
+
+data dir  : /work/cell_images
+split json: /work/new things/reports/splits.json
+no overlap between train / inner_val / test, all files present on disk
